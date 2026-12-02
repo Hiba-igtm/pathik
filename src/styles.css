@@ -6,6 +6,7 @@
 @source "../src";
 
 @custom-variant dark (&:is(.dark *));
+
 @keyframes characterFloat {
   0% {
     transform: translateY(0px);
@@ -238,8 +239,8 @@
   --background: oklch(0.129 0.042 264.695);
   --foreground: oklch(0.984 0.003 247.858);
 
-  --card: okdlch(0.208 0.042 265.755);
-  --car-foreground: oklch(0.984 0.003 247.858);
+--card: oklch(0.208 0.042 265.755);
+--card-foreground: oklch(0.984 0.003 247.858);
 
   --popover: oklch(0.208 0.042 265.755);
   --popover-foreground: oklch(0.984 0.003 247.858);
@@ -355,4 +356,315 @@
     oklch(0.92 0.06 60) 60%,
     oklch(0.88 0.08 45) 100%
   );
+}
+/* =========================================
+   PATHIK - RESPONSIVE DESIGN
+   Desktop design remains unchanged
+========================================= */
+
+/* Global layout protection */
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: clip;
+}
+
+body {
+  min-width: 320px;
+  margin: 0;
+}
+
+/* Full-screen journey scenes */
+
+.journey-fullscreen {
+  width: 100%;
+  height: 100vh;
+  height: 100dvh;
+  overflow: hidden;
+}
+
+/* Character animation */
+
+.journey-character {
+  position: fixed;
+  bottom: 0;
+  z-index: 100100;
+  pointer-events: none;
+}
+
+.journey-character video {
+  height: clamp(180px, 40vh, 384px);
+  width: auto;
+  max-width: 45vw;
+  object-fit: contain;
+}
+
+/* Scholar animation */
+
+.journey-scholar {
+  position: fixed;
+  right: 30px;
+  bottom: 0;
+  z-index: 100;
+  pointer-events: none;
+}
+
+.journey-scholar video {
+  height: clamp(180px, 40vh, 384px);
+  width: auto;
+  max-width: 45vw;
+  object-fit: contain;
+}
+
+/* Journey choice buttons */
+
+.journey-choice {
+  position: fixed;
+  bottom: 30%;
+  z-index: 9999999;
+  width: clamp(100px, 15vw, 192px);
+}
+
+.journey-choice-left {
+  left: 20%;
+}
+
+.journey-choice-right {
+  right: 20%;
+}
+
+.journey-choice img {
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+}
+
+/* Answer buttons */
+
+.journey-answer {
+  position: absolute;
+  bottom: 30%;
+  z-index: 99999;
+  width: clamp(100px, 16vw, 208px);
+}
+
+.journey-answer img {
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+}
+
+.journey-answer-1 {
+  left: 12%;
+}
+
+.journey-answer-2 {
+  left: 44%;
+}
+
+.journey-answer-3 {
+  right: 12%;
+}
+
+/* Journey action buttons */
+
+.journey-action {
+  position: fixed;
+  right: 2rem;
+  bottom: 2rem;
+  z-index: 100050;
+}
+
+/* =========================================
+   MOBILE
+========================================= */
+
+@media (max-width: 640px) {
+
+  .journey-character {
+    left: -2rem !important;
+  }
+
+  .journey-character video {
+    height: clamp(150px, 30vh, 240px);
+    max-width: 40vw;
+  }
+
+  .journey-scholar {
+    right: 0 !important;
+  }
+
+  .journey-scholar video {
+    height: clamp(160px, 32vh, 250px);
+    max-width: 42vw;
+  }
+
+  /* Choice buttons */
+
+  .journey-choice {
+    bottom: 17%;
+    width: clamp(95px, 36vw, 145px);
+  }
+
+  .journey-choice-left {
+    left: 5%;
+  }
+
+  .journey-choice-right {
+    right: 5%;
+  }
+
+  /* Answer buttons */
+
+  .journey-answer {
+    bottom: 18%;
+    width: 29vw;
+    max-width: 125px;
+  }
+
+  .journey-answer-1 {
+    left: 2%;
+  }
+
+  .journey-answer-2 {
+    left: 50%;
+    transform: translateX(-50%);
+  }
+
+  .journey-answer-3 {
+    right: 2%;
+  }
+
+  /* Continue buttons */
+
+  .journey-action {
+    right: 12px;
+    bottom: max(12px, env(safe-area-inset-bottom));
+  }
+
+  /* Stop information */
+
+  .journey-stop-title {
+    top: 10px;
+    right: 10px;
+    padding: 8px 12px;
+  }
+
+  .journey-stop-title h2 {
+    font-size: 17px;
+  }
+
+  /* Token screen */
+
+  .journey-token-screen {
+    margin-top: 24px;
+  }
+
+}
+
+/* =========================================
+   TABLET
+========================================= */
+
+@media (min-width: 641px) and (max-width: 1024px) {
+
+  .journey-character video {
+    height: 32vh;
+  }
+
+  .journey-scholar video {
+    height: 34vh;
+  }
+
+  .journey-choice {
+    width: clamp(130px, 20vw, 180px);
+  }
+
+  .journey-answer {
+    width: clamp(120px, 18vw, 180px);
+  }
+
+}
+
+/* =========================================
+   SHORT MOBILE SCREENS
+========================================= */
+
+@media (max-height: 500px) and (max-width: 900px) {
+
+  .journey-character video,
+  .journey-scholar video {
+    height: 38vh;
+  }
+
+  .journey-choice,
+  .journey-answer {
+    bottom: 12%;
+  }
+
+}
+
+/* =========================================
+   ACCESSIBILITY
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+
+}
+/* FIXED SCREEN — MOBILE RESPONSIVE */
+
+html,
+body,
+#root {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+}
+
+@supports (height: 100dvh) {
+  html,
+  body,
+  #root {
+    height: 100dvh;
+  }
+}
+
+/* Prevent page scrolling */
+body {
+  overflow: hidden;
+  overscroll-behavior: none;
+}
+
+/* Keep the game inside the screen */
+.journey-fullscreen {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  height: 100dvh;
+  overflow: hidden;
+}
+
+/* Keep images and videos within their containers */
+@media (max-width: 768px) {
+  .journey-fullscreen img,
+  .journey-fullscreen video {
+    max-width: 100%;
+  }
 }

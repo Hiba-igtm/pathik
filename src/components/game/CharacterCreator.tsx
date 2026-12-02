@@ -1,36 +1,34 @@
 import { useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import { Avatar } from "./Avatar";
 import type { Character, Gender } from "./types";
-//import { speakText } from "@/lib/elevenlabs";
-import { useNavigate } from "@tanstack/react-router";
+
 import boySelect from "@/assets/boySelect.png";
 import girlSelect from "@/assets/girlSelect.png";
 import characterBg from "@/assets/pathik background.png";
+
 import boy1 from "@/assets/boy1 (1).png";
 import boy2 from "@/assets/boy2 (1).png";
 import girl1 from "@/assets/girl1 (1).png";
 import girl2 from "@/assets/girl2.png";
+
 import continueBtn from "@/assets/continuebutton.png";
 import thisIsMeBtn from "@/assets/let's travel!.png";
+
 const AGES = [3, 4, 5, 6, 7, 8];
-
-
 
 export function CharacterCreator({
   onDone,
 }: {
   onDone: (c: Character) => void;
 }) {
-  const navigate = useNavigate();
-
   const [step, setStep] = useState(0);
 
-const [c, setC] = useState<
-  Partial<Character> & {
-    characterId?: string;
-  }
->({});
+  const [c, setC] = useState<
+    Partial<Character> & {
+      characterId?: string;
+    }
+  >({});
+
   const setField = <K extends keyof Character>(
     k: K,
     v: Character[K]
@@ -43,63 +41,83 @@ const [c, setC] = useState<
   };
 
   const canFinish =
-  c.name &&
-  c.age &&
-  c.gender &&
-  c.characterId;
+    c.name?.trim() &&
+    c.age &&
+    c.gender &&
+    c.characterId;
 
   return (
-<div
-  className="min-h-screen p-6 md:p-10 bg-cover bg-center bg-no-repeat"
-  style={{
-    backgroundImage: `url(${characterBg})`,
-  }}
->
+    <div
+      className="relative min-h-screen min-h-[100svh] w-full overflow-x-hidden bg-cover bg-center bg-no-repeat px-3 py-5 sm:px-5 sm:py-8 md:px-10 md:py-10"
+      style={{
+        backgroundImage: `url(${characterBg})`,
+      }}
+    >
 
-<div className="max-w-6xl mx-auto">
+      {/* MAIN CONTAINER */}
+
+      <div className="relative w-full max-w-6xl mx-auto">
+
+        {/* PAGE TITLE */}
+
         <motion.h1
           initial={{ y: -20, opacity: 0 }}
           animate={{ y: 0, opacity: 1 }}
-          className="text-center text-3xl md:text-5xl font-display text-foreground mb-2"
+          className="text-center text-[clamp(1.65rem,5vw,3rem)] leading-tight font-display text-foreground mb-2"
         >
           Who is traveling today?
         </motion.h1>
 
-        <p className="text-center text-muted-foreground mb-8">
+        <p className="text-center text-sm sm:text-base text-muted-foreground mb-6 sm:mb-8">
           Tap to choose. You can change anything!
         </p>
-<div className="max-w-3xl mx-auto">
-          {/* LEFT SIDE */}
-          <div className="bg-card/70 backdrop-blur rounded-3xl p-6 md:p-10 shadow-xl border border-border space-y-8">
-            {/* Step Indicator */}
-            <div className="flex gap-2 justify-center mb-2">
-{[0, 1, 2, 3].map((i) => (
-                  <button
+
+        {/* CHARACTER CREATOR CARD */}
+
+        <div className="w-full max-w-3xl mx-auto">
+
+          <div className="bg-card/70 backdrop-blur rounded-2xl sm:rounded-3xl p-4 sm:p-6 md:p-10 shadow-xl border border-border space-y-6 sm:space-y-8">
+
+            {/* STEP INDICATOR */}
+
+            <div className="flex gap-2 justify-center items-center mb-2">
+
+              {[0, 1, 2, 3].map((i) => (
+                <button
                   key={i}
+                  aria-label={`Go to step ${i + 1}`}
                   onClick={() => setStep(i)}
-                  className={`h-3 w-10 rounded-full transition-all ${
+                  className={`h-2.5 sm:h-3 rounded-full transition-all ${
                     i === step
-                      ? "bg-primary w-16"
+                      ? "bg-primary w-12 sm:w-16"
                       : i < step
-                      ? "bg-accent"
-                      : "bg-border"
+                      ? "bg-accent w-7 sm:w-10"
+                      : "bg-border w-7 sm:w-10"
                   }`}
                 />
               ))}
+
             </div>
 
+            {/* STEP CONTENT */}
+
             <AnimatePresence mode="wait">
+
               <motion.div
                 key={step}
                 initial={{ opacity: 0, x: 20 }}
                 animate={{ opacity: 1, x: 0 }}
                 exit={{ opacity: 0, x: -20 }}
-                className="min-h-[260px] flex flex-col justify-center"
+                className="min-h-[250px] sm:min-h-[280px] flex flex-col justify-center"
               >
-                {/* STEP 0 */}
+
+                {/* STEP 0 – NAME */}
+
                 {step === 0 && (
+
                   <div className="space-y-4">
-                    <label className="block text-2xl font-display text-center">
+
+                    <label className="block text-xl sm:text-2xl font-display text-center">
                       What's your name?
                     </label>
 
@@ -113,224 +131,223 @@ const [c, setC] = useState<
                         }))
                       }
                       placeholder="Type your name..."
-                      className="w-full text-center text-2xl py-5 px-6 rounded-2xl border-4 border-primary/40 bg-background focus:border-primary outline-none font-display"
+                      className="w-full text-center text-lg sm:text-2xl py-4 sm:py-5 px-3 sm:px-6 rounded-2xl border-4 border-primary/40 bg-background focus:border-primary outline-none font-display"
                     />
 
-                 <div className="text-center mt-4">
-  <button
-    disabled={!c.name?.trim()}
-    onClick={() => setStep(1)}
-    className="transition-transform hover:scale-105 disabled:opacity-40"
-  >
-    <img
-      src={continueBtn}
-      alt="Continue"
-      className="w-52 h-auto"
-    />
-  </button>
-</div>
+                    <div className="text-center mt-4">
+
+                      <button
+                        disabled={!c.name?.trim()}
+                        onClick={() => setStep(1)}
+                        className="transition-transform hover:scale-105 active:scale-95 disabled:opacity-40"
+                      >
+
+                        <img
+                          src={continueBtn}
+                          alt="Continue"
+                          className="w-[clamp(145px,35vw,208px)] h-auto object-contain"
+                        />
+
+                      </button>
+
+                    </div>
+
                   </div>
+
                 )}
 
-                {/* STEP 1 */}
+                {/* STEP 1 – AGE */}
+
                 {step === 1 && (
+
                   <div className="space-y-6">
-                    <h2 className="text-2xl font-display text-center">
+
+                    <h2 className="text-xl sm:text-2xl font-display text-center">
                       How old are you?
                     </h2>
 
-                    <div className="flex justify-center flex-wrap gap-4">
+                    <div className="grid grid-cols-3 sm:flex sm:flex-wrap justify-center gap-3 sm:gap-4">
+
                       {AGES.map((a) => (
+
                         <motion.button
                           key={a}
-                          whileHover={{ scale: 1.1 }}
+                          whileHover={{ scale: 1.08 }}
                           whileTap={{ scale: 0.95 }}
                           onClick={() => setField("age", a)}
-                          className={`w-24 h-24 rounded-3xl text-4xl font-display border-4 ${
+                          className={`w-full sm:w-20 md:w-24 aspect-square max-w-[85px] sm:max-w-none mx-auto rounded-2xl sm:rounded-3xl text-3xl sm:text-4xl font-display border-4 ${
                             c.age === a
                               ? "bg-primary text-primary-foreground border-primary"
                               : "bg-card border-border"
                           }`}
                         >
                           {a}
+
                         </motion.button>
+
                       ))}
+
                     </div>
+
                   </div>
+
                 )}
 
-                {/* STEP 2 */}
+                {/* STEP 2 – GENDER */}
+
                 {step === 2 && (
+
                   <div className="space-y-6">
-                    <h2 className="text-2xl font-display text-center">
+
+                    <h2 className="text-xl sm:text-2xl font-display text-center">
                       Boy or Girl?
                     </h2>
 
-                    <div className="flex justify-center gap-6">
+                    <div className="grid grid-cols-2 justify-center gap-3 sm:gap-6 max-w-xl mx-auto">
+
                       {(["boy", "girl"] as Gender[]).map((g) => (
+
                         <motion.button
                           key={g}
-                          whileHover={{ scale: 1.05 }}
+                          whileHover={{ scale: 1.04 }}
                           whileTap={{ scale: 0.95 }}
                           onClick={() => setField("gender", g)}
-                          className={`p-4 rounded-3xl border-4 ${
+                          className={`min-w-0 p-2 sm:p-4 rounded-2xl sm:rounded-3xl border-4 ${
                             c.gender === g
                               ? "border-primary bg-primary/10"
                               : "border-border bg-card"
                           }`}
                         >
-<img
-  src={g === "boy" ? boySelect : girlSelect}
-  alt={g}
-  className="w-[220px] h-[220px] object-contain"
-/>
 
-                          <div className="text-xl font-display capitalize mt-2">
+                          <img
+                            src={g === "boy" ? boySelect : girlSelect}
+                            alt={g}
+                            className="w-full h-auto aspect-square object-contain max-w-[220px] mx-auto"
+                          />
+
+                          <div className="text-lg sm:text-xl font-display capitalize mt-2">
                             {g}
                           </div>
+
                         </motion.button>
+
                       ))}
+
                     </div>
+
                   </div>
+
                 )}
-{/* STEP 3 */}
-{step === 3 && (
-  <div className="space-y-6">
-    <h2 className="text-2xl font-display text-center">
-      Choose Your Character
-    </h2>
 
-    <div className="flex justify-center gap-6">
+                {/* STEP 3 – CHARACTER SELECTION */}
 
-      {c.gender === "boy" ? (
-        <>
-          <motion.button
-            whileHover={{ scale: 1.05 }}
-            whileTap={{ scale: 0.95 }}
-            onClick={() =>
-              setC((prev) => ({
-                ...prev,
-                characterId: "boy1",
-              }))
-            }
-            className={`p-4 rounded-3xl border-4 ${
-              c.characterId === "boy1"
-                ? "border-primary"
-                : "border-border"
-            }`}
-          >
-            <img src={boy1} className="w-52 h-60" />
-          </motion.button>
+                {step === 3 && (
 
-          <motion.button
-            whileHover={{ scale: 1.05 }}
-            whileTap={{ scale: 0.95 }}
-            onClick={() =>
-              setC((prev) => ({
-                ...prev,
-                characterId: "boy2",
-              }))
-            }
-            className={`p-4 rounded-3xl border-4 ${
-              c.characterId === "boy2"
-                ? "border-primary"
-                : "border-border"
-            }`}
-          >
-            <img src={boy2} className="w-52 h-60" />
-          </motion.button>
-        </>
-      ) : (
-        <>
-          <motion.button
-            whileHover={{ scale: 1.05 }}
-            whileTap={{ scale: 0.95 }}
-            onClick={() =>
-              setC((prev) => ({
-                ...prev,
-                characterId: "girl1",
-              }))
-            }
-            className={`p-4 rounded-3xl border-4 ${
-              c.characterId === "girl1"
-                ? "border-primary"
-                : "border-border"
-            }`}
-          >
-            <img src={girl1} className="w-52 h-60" />
-          </motion.button>
+                  <div className="space-y-6">
 
-          <motion.button
-            whileHover={{ scale: 1.05 }}
-            whileTap={{ scale: 0.95 }}
-            onClick={() =>
-              setC((prev) => ({
-                ...prev,
-                characterId: "girl2",
-              }))
-            }
-            className={`p-4 rounded-3xl border-4 ${
-              c.characterId === "girl2"
-                ? "border-primary"
-                : "border-border"
-            }`}
-          >
-            <img src={girl2} className="w-52 h-60" />
-          </motion.button>
-        </>
-      )}
+                    <h2 className="text-xl sm:text-2xl font-display text-center">
+                      Choose Your Character
+                    </h2>
+
+                    <div className="grid grid-cols-2 gap-3 sm:gap-6 max-w-xl mx-auto">
+
+                      {(
+                        c.gender === "boy"
+                          ? [
+                              { id: "boy1", image: boy1 },
+                              { id: "boy2", image: boy2 },
+                            ]
+                          : [
+                              { id: "girl1", image: girl1 },
+                              { id: "girl2", image: girl2 },
+                            ]
+                      ).map((character) => (
+
+                        <motion.button
+                          key={character.id}
+                          whileHover={{ scale: 1.04 }}
+                          whileTap={{ scale: 0.95 }}
+                          onClick={() =>
+                            setC((prev) => ({
+                              ...prev,
+                              characterId: character.id,
+                            }))
+                          }
+                          className={`min-w-0 w-full p-2 sm:p-4 rounded-2xl sm:rounded-3xl border-4 transition-colors ${
+                            c.characterId === character.id
+                              ? "border-primary bg-primary/10"
+                              : "border-border bg-card"
+                          }`}
+                        >
+
+                          <img
+                            src={character.image}
+                            alt={`${character.id} character`}
+                            className="w-full h-[clamp(150px,30vw,240px)] object-contain mx-auto"
+                          />
+
+                        </motion.button>
+
+                      ))}
+
+                    </div>
+
+                  </div>
+
+                )}
+
+              </motion.div>
+
+            </AnimatePresence>
+
+            {/* FINAL BUTTON */}
+
+            {canFinish && (
+
+              <motion.div
+                initial={{ y: 20, opacity: 0 }}
+                animate={{ y: 0, opacity: 1 }}
+                className="text-center pt-2 sm:pt-4"
+              >
+
+                <button
+                  onClick={() => {
+
+                    const completedCharacter = {
+                      ...c,
+                      skin: "light",
+                      hair: "short",
+                    } as Character;
+
+                    localStorage.setItem(
+                      "selectedCharacter",
+                      JSON.stringify(completedCharacter)
+                    );
+
+                    onDone(completedCharacter);
+
+                  }}
+                  className="hover:scale-105 active:scale-95 transition-transform"
+                >
+
+                  <img
+                    src={thisIsMeBtn}
+                    alt="This is me"
+                    className="w-[clamp(175px,45vw,256px)] h-auto object-contain"
+                  />
+
+                </button>
+
+              </motion.div>
+
+            )}
+
+          </div>
+
+        </div>
+
+      </div>
 
     </div>
-  </div>
-)}
-              </motion.div>
-            </AnimatePresence>
-          {canFinish && (
-  <motion.div
-    initial={{ y: 20, opacity: 0 }}
-    animate={{ y: 0, opacity: 1 }}
-    className="text-center pt-4"
-  >
-
-<button
-  onClick={async () => {
-    const childName = c.name || "Traveler";
-
-    const characterData = {
-      name: c.name,
-      age: c.age,
-      gender: c.gender,
-      skin: c.skin,
-      hair: c.hair,
-    };
-
-    localStorage.setItem(
-      "selectedCharacter",
-      JSON.stringify({
-        ...c,
-        skin: "light",
-        hair: "short",
-      })
-    );
-
-    navigate({ to: "/select" });
-  }}
-  className="hover:scale-105 transition-transform"
->
-  <img
-    src={thisIsMeBtn}
-    alt="This is me"
-    className="w-64 h-auto"
-  />
-</button>
-  </motion.div>
-)}
-          </div>
-
-         
-          </div>
-        </div>
-      </div>
-    
   );
 }

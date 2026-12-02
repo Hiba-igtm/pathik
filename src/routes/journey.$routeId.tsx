@@ -371,7 +371,7 @@ function TopBar({
 }) {
   return (
     <header className="sticky top-0 z-30 border-b-2 border-border bg-card/90 backdrop-blur">
-      <div className="mx-auto flex max-w-6xl items-center justify-between gap-3 px-4 py-3">
+      <div className="mx-auto flex max-w-6xl items-center justify-between gap-2 px-3 py-2 sm:gap-3 sm:px-4 sm:py-3">
         <Link to="/select" className="flex items-center gap-2 text-sm font-medium text-muted-foreground hover:text-foreground">
           <span aria-hidden>←</span> Map
         </Link>
@@ -379,7 +379,10 @@ function TopBar({
           <span className="block h-3 w-3 rounded-full" style={{ backgroundColor: route.hex }} />
           <span className="font-bold">{route.name}</span>
         </div>
-        <div className="flex items-center gap-1.5" aria-label="Treasures collected">
+        <div
+  className="flex max-w-[45vw] items-center gap-1 overflow-x-auto sm:max-w-none sm:gap-1.5"
+  aria-label="Treasures collected"
+>
           {route.stops.map((s) => (
             <span
               key={s.id}
@@ -461,7 +464,7 @@ useEffect(() => {
   return () => clearInterval(timer);
 }, [videoFinished]);
 return (
-  <section className="fixed inset-0 z-[99999] h-screen w-screen overflow-hidden bg-black">
+  <section className="fixed inset-0 z-[99999] w-full h-[100dvh] overflow-hidden bg-black">
     {/* Full-screen intro video */}
     <video
       ref={videoRef}
@@ -469,12 +472,12 @@ return (
       autoPlay
       playsInline
       preload="auto"
-      className="fixed left-0 top-0 h-full w-full object-cover"
+      className="absolute inset-0 w-full h-full object-cover"
       style={{
-        width: "100vw",
-        height: "100vh",
-        objectFit: "cover",
-      }}
+  width: "100%",
+  height: "100%",
+  objectFit: "cover",
+}}
       onEnded={() => {
         setVideoFinished(true);
         setShowButton(true);
@@ -483,12 +486,12 @@ return (
 
     {/* Begin Walking button */}
     <div className="fixed inset-0 z-[10001] pointer-events-none">
-      <div className="absolute bottom-8 right-8 pointer-events-auto">
+      <div className="absolute bottom-4 right-4 sm:bottom-8 sm:right-8 pointer-events-auto">
         <button onClick={onStart}>
           <img
             src={beginWalkingBtn}
             alt="Begin Walking"
-            className="w-72 h-auto"
+          className="w-36 sm:w-52 lg:w-72 h-auto"
           />
         </button>
       </div>
@@ -601,7 +604,7 @@ const [showVideoContinue, setShowVideoContinue] = useState(false);
 <div
   className={
   stop.id === "taxila" || stop.id === "mathura" || stop.id === "kausambi"
-  ? "relative w-screen h-screen overflow-hidden"
+  ? "journey-fullscreen relative w-full h-[100dvh] overflow-hidden"
     : "relative mx-auto w-full max-w-5xl min-h-[80vh] overflow-hidden rounded-3xl border-4 border-border shadow-2xl"
 }
 >
@@ -623,7 +626,7 @@ const [showVideoContinue, setShowVideoContinue] = useState(false);
     />
 
     {showVideoContinue && (
-  <div className="fixed bottom-8 right-8 z-[10050]">
+  <div className="journey-action fixed bottom-8 right-8 z-[10050]">
     <PrimaryButton
       onClick={() => {
         setShowVideoContinue(false);
@@ -641,13 +644,13 @@ const [showVideoContinue, setShowVideoContinue] = useState(false);
   />
 )}
 {step !== "video" && (
-  <div
-   className="fixed z-[100100] pointer-events-none"
-style={{
-  left: "-180px",
-  bottom: "0px",
-}}
-  >
+ <div
+  className="journey-character"
+  style={{
+    left: "-180px",
+    bottom: "0px",
+  }}
+>
     <video
       src={getCharacterVideo(character?.characterId)}
       autoPlay
@@ -660,13 +663,7 @@ style={{
 )}
 {showScholar && (
   <div
-    className={
-      stop.id === "taxila" ||
-      stop.id === "mathura" ||
-      stop.id === "kausambi"
-        ? "fixed z-[100] pointer-events-none"
-        : "absolute z-20 pointer-events-none"
-    }
+    className="journey-scholar"
     style={{
       right: "30px",
       bottom: "0px",
@@ -1290,7 +1287,7 @@ className="absolute inset-0 h-full w-full object-cover z-0 pointer-events-none"
             setChoiceVideoEnded(false);
             setSelectedVideoEnded(false);
           }}
-          className="fixed left-[20%] bottom-[30%] z-[9999999]"
+          className="journey-choice journey-choice-left"
         >
           <img
             src={studyBtn}
@@ -1305,7 +1302,7 @@ className="absolute inset-0 h-full w-full object-cover z-0 pointer-events-none"
             setChoiceVideoEnded(false);
             setSelectedVideoEnded(false);
           }}
-          className="fixed right-[20%] bottom-[30%] z-[9999999]"
+          className="journey-choice journey-choice-right"
         >
           <img
             src={marketBtn}
@@ -1326,7 +1323,7 @@ className="absolute inset-0 h-full w-full object-cover z-0 pointer-events-none"
             setSelectedVideoEnded(false);
             setAnsweredCorrectly(null);
           }}
-          className="fixed left-[20%] bottom-[30%] z-[9999999]"
+          className="journey-choice journey-choice-left"
         >
           <img
             src={kausambitradeBtn}
@@ -1342,7 +1339,7 @@ className="absolute inset-0 h-full w-full object-cover z-0 pointer-events-none"
             setSelectedVideoEnded(false);
             setAnsweredCorrectly(null);
           }}
-          className="fixed right-[20%] bottom-[30%] z-[9999999]"
+          className="journey-choice journey-choice-right"
         >
           <img
             src={kausambiMonestryBtn}
@@ -1362,7 +1359,7 @@ className="absolute inset-0 h-full w-full object-cover z-0 pointer-events-none"
             setChoiceVideoEnded(false);
             setSelectedVideoEnded(false);
           }}
-          className="fixed left-[20%] bottom-[30%] z-[9999999]"
+          className="journey-choice journey-choice-left"
         >
           <img
             src={templeBtn}
@@ -1377,7 +1374,7 @@ className="absolute inset-0 h-full w-full object-cover z-0 pointer-events-none"
             setChoiceVideoEnded(false);
             setSelectedVideoEnded(false);
           }}
-          className="fixed right-[20%] bottom-[30%] z-[9999999]"
+          className="journey-choice journey-choice-right"
         >
           <img
             src={sculptorBtnMathura}
@@ -1393,7 +1390,7 @@ className="absolute inset-0 h-full w-full object-cover z-0 pointer-events-none"
 {selectedVideoEnded &&
  selectedVideo !== "choice" &&
  selectedVideo !== "retention" && (
-  <div className="fixed bottom-8 right-8 z-[100000]">
+  <div className="journey-action fixed bottom-8 right-8 z-[100000]">
     <PrimaryButton
       onClick={() => {
         setSelectedVideo("retention");
@@ -1409,7 +1406,7 @@ className="absolute inset-0 h-full w-full object-cover z-0 pointer-events-none"
       <>
         <button
           onClick={() => setAnsweredCorrectly(true)}
-          className="absolute left-[12%] bottom-[30%] z-[99999]"
+          className="journey-answer journey-answer-1"
         >
           <img
             src={answer1Img}
@@ -1420,7 +1417,7 @@ className="absolute inset-0 h-full w-full object-cover z-0 pointer-events-none"
 
         <button
           onClick={() => setAnsweredCorrectly(false)}
-          className="absolute left-[44%] bottom-[30%] z-[99999]"
+          className="journey-answer journey-answer-2"
         >
           <img
             src={answer2Img}
@@ -1431,7 +1428,7 @@ className="absolute inset-0 h-full w-full object-cover z-0 pointer-events-none"
 
         <button
           onClick={() => setAnsweredCorrectly(false)}
-          className="absolute right-[12%] bottom-[30%] z-[99999]"
+          className="journey-answer journey-answer-3"
         >
           <img
             src={answer3Img}
@@ -1447,7 +1444,7 @@ className="absolute inset-0 h-full w-full object-cover z-0 pointer-events-none"
       <>
         <button
           onClick={() => setAnsweredCorrectly(true)}
-          className="absolute left-[12%] bottom-[30%] z-[99999]"
+          className="journey-answer journey-answer-1"
         >
           <img
             src={kausambiAnswer1}
@@ -1458,7 +1455,7 @@ className="absolute inset-0 h-full w-full object-cover z-0 pointer-events-none"
 
         <button
           onClick={() => setAnsweredCorrectly(false)}
-          className="absolute left-[44%] bottom-[30%] z-[99999]"
+          className="journey-answer journey-answer-2"
         >
           <img
             src={kausambiAnswer2}
@@ -1469,7 +1466,7 @@ className="absolute inset-0 h-full w-full object-cover z-0 pointer-events-none"
 
         <button
           onClick={() => setAnsweredCorrectly(false)}
-          className="absolute right-[12%] bottom-[30%] z-[99999]"
+          className="journey-answer journey-answer-3"
         >
           <img
             src={kausambiAnswer3}
@@ -1485,7 +1482,7 @@ className="absolute inset-0 h-full w-full object-cover z-0 pointer-events-none"
       <>
         <button
           onClick={() => setAnsweredCorrectly(false)}
-          className="absolute left-[12%] bottom-[30%] z-[99999]"
+          className="journey-answer journey-answer-1"
         >
           <img
             src={mathuraAnswer1}
@@ -1496,7 +1493,7 @@ className="absolute inset-0 h-full w-full object-cover z-0 pointer-events-none"
 
         <button
           onClick={() => setAnsweredCorrectly(true)}
-          className="absolute left-[44%] bottom-[30%] z-[99999]"
+          className="journey-answer journey-answer-2"
         >
           <img
             src={mathuraAnswer2}
@@ -1507,7 +1504,7 @@ className="absolute inset-0 h-full w-full object-cover z-0 pointer-events-none"
 
         <button
           onClick={() => setAnsweredCorrectly(false)}
-          className="absolute right-[12%] bottom-[30%] z-[99999]"
+          className="journey-answer journey-answer-3"
         >
           <img
             src={mathuraAnswer3}
@@ -1541,7 +1538,7 @@ onClick={() => {
 }}
 
 
-      className="fixed bottom-8 right-8 z-[100001]"
+      className="journey-action fixed bottom-8 right-8 z-[100001]"
     >
       <img
         src={continueBtn}
@@ -1830,7 +1827,7 @@ function CompleteScreen({
           {route.stops[route.stops.length - 1].name}
         </p>
 
-        <div className="mx-auto mb-8 grid max-w-2xl grid-cols-5 gap-3">
+        <div className="mx-auto mb-8 grid max-w-2xl grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-3">
           {route.stops.map((s, i) => (
             <div
               key={s.id}
@@ -2028,7 +2025,7 @@ function PrimaryButton({
       <img
         src={continueBtn}
         alt="Continue"
-        className="w-50 h-15"
+        className="w-36 sm:w-44 lg:w-50 h-auto"
       />
     </button>
   );

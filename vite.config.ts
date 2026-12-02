@@ -15,6 +15,12 @@ export default defineConfig({
     }),
     viteReact(),
     tailwindcss(),
-    netlify(),
+    netlify({
+  dev: {
+    edgeFunctions: {
+      enabled: false,
+    },
+  },
+}),
   ],
 });
