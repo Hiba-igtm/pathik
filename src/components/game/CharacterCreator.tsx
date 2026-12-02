@@ -48,7 +48,7 @@ export function CharacterCreator({
 
   return (
     <div
-      className="relative min-h-screen min-h-[100svh] w-full overflow-x-hidden bg-cover bg-center bg-no-repeat px-3 py-5 sm:px-5 sm:py-8 md:px-10 md:py-10"
+    className="character-creator-screen fixed inset-0 w-full h-[100dvh] overflow-hidden bg-cover bg-center bg-no-repeat px-3 py-2 sm:px-5 sm:py-8 md:px-10 md:py-10"
       style={{
         backgroundImage: `url(${characterBg})`,
       }}
@@ -56,7 +56,7 @@ export function CharacterCreator({
 
       {/* MAIN CONTAINER */}
 
-      <div className="relative w-full max-w-6xl mx-auto">
+      <div className="character-creator-content relative w-full h-full min-h-0 max-w-6xl mx-auto flex flex-col justify-center">
 
         {/* PAGE TITLE */}
 
@@ -68,16 +68,15 @@ export function CharacterCreator({
           Who is traveling today?
         </motion.h1>
 
-        <p className="text-center text-sm sm:text-base text-muted-foreground mb-6 sm:mb-8">
+        <p className="text-center text-xs sm:text-base text-muted-foreground mb-2 sm:mb-8">
           Tap to choose. You can change anything!
         </p>
 
         {/* CHARACTER CREATOR CARD */}
 
-        <div className="w-full max-w-3xl mx-auto">
+        <div className="w-full max-w-3xl mx-auto min-h-0 flex flex-col flex-1 justify-center">
 
-          <div className="bg-card/70 backdrop-blur rounded-2xl sm:rounded-3xl p-4 sm:p-6 md:p-10 shadow-xl border border-border space-y-6 sm:space-y-8">
-
+<div className="character-creator-card w-full bg-card/70 backdrop-blur rounded-2xl sm:rounded-3xl p-2 sm:p-6 md:p-10 shadow-xl border border-border flex flex-col min-h-0">
             {/* STEP INDICATOR */}
 
             <div className="flex gap-2 justify-center items-center mb-2">
@@ -108,7 +107,7 @@ export function CharacterCreator({
                 initial={{ opacity: 0, x: 20 }}
                 animate={{ opacity: 1, x: 0 }}
                 exit={{ opacity: 0, x: -20 }}
-                className="min-h-[250px] sm:min-h-[280px] flex flex-col justify-center"
+                className="character-creator-step-content min-h-0 sm:min-h-[280px] flex flex-col justify-center"
               >
 
                 {/* STEP 0 – NAME */}
@@ -241,9 +240,9 @@ export function CharacterCreator({
 
                 {/* STEP 3 – CHARACTER SELECTION */}
 
-                {step === 3 && (
+              {step === 3 && (
 
-                  <div className="space-y-6">
+  <div className="character-selection-step space-y-6">
 
                     <h2 className="text-xl sm:text-2xl font-display text-center">
                       Choose Your Character
@@ -283,7 +282,7 @@ export function CharacterCreator({
                           <img
                             src={character.image}
                             alt={`${character.id} character`}
-                            className="w-full h-[clamp(150px,30vw,240px)] object-contain mx-auto"
+                            className="w-full h-[clamp(90px,17vh,145px)] sm:h-[clamp(150px,30vw,240px)] object-contain mx-auto"
                           />
 
                         </motion.button>
@@ -307,7 +306,8 @@ export function CharacterCreator({
               <motion.div
                 initial={{ y: 20, opacity: 0 }}
                 animate={{ y: 0, opacity: 1 }}
-                className="text-center pt-2 sm:pt-4"
+                className="character-creator-final text-center"
+style={{ display: "block", flexShrink: 0, position: "relative", zIndex: 10 }}
               >
 
                 <button

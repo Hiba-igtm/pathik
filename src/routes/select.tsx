@@ -185,7 +185,7 @@ function SelectRoute() {
             aria-modal="true"
             aria-labelledby="route-title"
             onClick={(e) => e.stopPropagation()}
-            className="w-full max-w-md max-h-[85dvh] overflow-y-auto rounded-2xl sm:rounded-3xl bg-[#fbf3df] p-4 sm:p-6 shadow-2xl animate-scale-in"
+            className="w-full max-w-md max-h-[85dvh] overflow-hidden rounded-2xl sm:rounded-3xl bg-[#fbf3df] p-3 sm:p-6 shadow-2xl animate-scale-in"
             style={{
               border: `2px solid ${current.glow}`,
               boxShadow: `0 20px 60px ${current.glow}66`,

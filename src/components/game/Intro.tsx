@@ -81,13 +81,12 @@ export function Intro({ onStart }: { onStart: () => void }) {
           whileTap={{ scale: 0.95 }}
           onClick={onStart}
           aria-label="Let's Travel"
-          className="absolute z-20 bg-transparent border-none p-0 cursor-pointer"
+        className="absolute z-20 bg-transparent border-none p-0 cursor-pointer -translate-x-1/2"
           style={{
-            bottom: "clamp(20px, 9vh, 100px)",
-            left: "50%",
-transform: "translateX(-50%)",
-            width: "clamp(170px, 25vw, 300px)",
-          }}
+  bottom: "clamp(20px, 9vh, 100px)",
+  left: "50%",
+  width: "clamp(170px, 25vw, 300px)",
+}}
         >
           <img
             src={travelIcon}

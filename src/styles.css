@@ -626,45 +626,335 @@ body {
   }
 
 }
-/* FIXED SCREEN — MOBILE RESPONSIVE */
 
-html,
-body,
-#root {
-  width: 100%;
-  height: 100%;
-  margin: 0;
-  padding: 0;
-  overflow: hidden;
+/* MOBILE LANDSCAPE FIX */
+@media (max-width: 900px) and (max-height: 500px) {
+
+  .journey-character {
+    left: 0 !important;
+    bottom: 0 !important;
+  }
+
+  .journey-character video {
+    height: 32vh !important;
+    max-width: 28vw !important;
+    object-fit: contain !important;
+  }
+
+  .journey-scholar {
+    right: 0 !important;
+    bottom: 0 !important;
+  }
+
+  .journey-scholar video {
+    height: 32vh !important;
+    max-width: 28vw !important;
+    object-fit: contain !important;
+  }
+
+  .journey-choice,
+.journey-answer {
+  bottom: 23% !important;
 }
+  .journey-action {
+    bottom: max(8px, env(safe-area-inset-bottom)) !important;
+  }
+}
+/* CHARACTER CREATOR — FIXED MOBILE SCREEN */
 
-@supports (height: 100dvh) {
-  html,
-  body,
-  #root {
+@media (max-width: 640px) {
+  .character-creator-screen {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100vh;
     height: 100dvh;
+    min-height: 0;
+    overflow: hidden;
+  }
+
+  .character-creator-content {
+    height: 100%;
+    min-height: 0;
+    justify-content: center;
+    gap: 5px;
+  }
+
+  .character-creator-content h1 {
+    font-size: clamp(20px, 5vw, 27px);
+    margin: 0;
+  }
+
+  .character-creator-content > p {
+    font-size: 11px;
+    margin: 0 0 5px;
+  }
+
+  .character-creator-card {
+    width: 100%;
+    min-height: 0;
+    padding: 8px;
+    gap: 8px;
+  }
+
+  .character-creator-card > div {
+    min-height: 0;
+  }
+
+  .character-creator-card img {
+    object-fit: contain;
+  }
+
+  .character-creator-card button {
+    flex-shrink: 0;
   }
 }
 
-/* Prevent page scrolling */
-body {
-  overflow: hidden;
-  overscroll-behavior: none;
+/* LANDSCAPE MOBILE */
+
+@media (max-width: 900px) and (max-height: 500px) {
+  .character-creator-screen {
+    padding: 4px 12px;
+  }
+
+  .character-creator-content {
+    gap: 2px;
+  }
+
+  .character-creator-content h1 {
+    font-size: 20px;
+  }
+
+  .character-creator-content > p {
+    font-size: 10px;
+    margin-bottom: 2px;
+  }
+
+  .character-creator-card {
+    padding: 5px 12px;
+    gap: 4px;
+  }
+
+  .character-creator-card img {
+    max-height: 105px;
+  }
+
+  .character-creator-card h2 {
+    font-size: 17px;
+  }
+}
+/* FIXED CHARACTER SELECTION SCREEN */
+
+@media (max-width: 640px) {
+
+  .character-creator-card {
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+    max-height: 100%;
+    overflow: hidden;
+  }
+
+  .character-creator-step-content {
+    flex: 1;
+    min-height: 0;
+    overflow: hidden;
+    justify-content: center;
+  }
+
+  .character-selection-step {
+    width: 100%;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 8px;
+  }
+
+  .character-selection-step h2 {
+    margin: 0;
+    font-size: 18px;
+  }
+
+  .character-selection-step .grid {
+    flex: 1;
+    min-height: 0;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .character-selection-step button {
+    min-height: 0;
+    padding: 4px;
+  }
+
+  .character-selection-step img {
+    width: 100%;
+    height: clamp(75px, 15vh, 125px);
+    object-fit: contain;
+  }
+
+  .character-creator-final {
+    flex-shrink: 0;
+    padding-top: 4px;
+  }
+
+  .character-creator-final img {
+    width: clamp(135px, 38vw, 190px);
+    height: auto;
+  }
+}
+@media (max-width: 640px) {
+  .character-creator-screen {
+    position: fixed;
+    inset: 0;
+    height: 100dvh;
+    overflow: hidden;
+    padding: 5px 10px;
+  }
+
+  .character-creator-content {
+    height: 100%;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    overflow: hidden;
+  }
+
+  .character-creator-content h1 {
+    flex-shrink: 0;
+    font-size: clamp(18px, 4.5vw, 23px);
+    margin: 0;
+  }
+
+  .character-creator-content > p {
+    flex-shrink: 0;
+    font-size: 10px;
+    margin: 0 0 5px;
+  }
+
+  .character-creator-content > div {
+    flex: 1;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+
+  .character-creator-card {
+    flex: 0 1 auto;
+    max-height: 100%;
+    min-height: 0;
+    overflow: hidden;
+    gap: 5px;
+    padding: 7px;
+  }
+
+  .character-creator-step-content {
+    min-height: 0;
+    flex: 0 1 auto;
+    overflow: hidden;
+  }
+
+  .character-selection-step {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 5px;
+  }
+
+  .character-selection-step h2 {
+    font-size: 16px;
+    margin: 0;
+  }
+
+  .character-selection-step .grid {
+    gap: 5px;
+  }
+
+  .character-selection-step img {
+    height: clamp(70px, 14vh, 115px);
+    object-fit: contain;
+  }
+
+  .character-creator-final {
+    flex-shrink: 0;
+    padding: 0;
+    margin: 0;
+  }
+
+  .character-creator-final img {
+    width: clamp(130px, 36vw, 175px);
+    max-height: 65px;
+    object-fit: contain;
+  }
+}
+@media (max-width: 640px) {
+  .character-creator-card {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .character-creator-step-content {
+    flex: 1 1 auto;
+    min-height: 0;
+  }
+
+  .character-selection-step {
+    flex: 1;
+    min-height: 0;
+  }
+
+ .character-creator-card {
+  overflow: visible !important;
 }
 
-/* Keep the game inside the screen */
-.journey-fullscreen {
-  position: relative;
-  width: 100%;
-  height: 100vh;
-  height: 100dvh;
-  overflow: hidden;
+.character-creator-final {
+  position: absolute !important;
+  bottom: 8px !important;
+  left: 0;
+  right: 0;
+  z-index: 9999 !important;
+  display: block !important;
+  text-align: center;
+  padding: 0 !important;
+  margin: 0 !important;
 }
 
-/* Keep images and videos within their containers */
-@media (max-width: 768px) {
-  .journey-fullscreen img,
-  .journey-fullscreen video {
-    max-width: 100%;
+.character-creator-final img {
+  width: 165px;
+  height: auto;
+  max-height: 65px;
+  object-fit: contain;
+}
+}
+/* LET'S TRAVEL BUTTON — MOBILE LANDSCAPE AND PORTRAIT */
+
+@media (max-width: 900px) and (max-height: 500px),
+       (max-width: 640px) {
+
+  .character-creator-card {
+    position: relative !important;
+    overflow: visible !important;
+  }
+
+  .character-creator-final {
+    position: absolute !important;
+    left: 0;
+    right: 0;
+    bottom: 8px !important;
+    z-index: 99999 !important;
+    display: block !important;
+    text-align: center;
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+
+  .character-creator-final img {
+    width: 165px;
+    max-height: 65px;
+    height: auto;
+    object-fit: contain;
   }
 }
