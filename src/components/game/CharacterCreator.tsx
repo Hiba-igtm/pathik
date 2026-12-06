@@ -112,132 +112,115 @@ export function CharacterCreator({
 
                 {/* STEP 0 – NAME */}
 
-                {step === 0 && (
+{step === 0 && (
+  <div className="character-name-step">
 
-                  <div className="space-y-4">
+    <label className="character-name-label">
+      What's your name?
+    </label>
 
-                    <label className="block text-xl sm:text-2xl font-display text-center">
-                      What's your name?
-                    </label>
+    <input
+      autoFocus
+      value={c.name ?? ""}
+      onChange={(e) =>
+        setC((p) => ({
+          ...p,
+          name: e.target.value,
+        }))
+      }
+      placeholder="Type your name..."
+      className="character-name-input"
+    />
 
-                    <input
-                      autoFocus
-                      value={c.name ?? ""}
-                      onChange={(e) =>
-                        setC((p) => ({
-                          ...p,
-                          name: e.target.value,
-                        }))
-                      }
-                      placeholder="Type your name..."
-                      className="w-full text-center text-lg sm:text-2xl py-4 sm:py-5 px-3 sm:px-6 rounded-2xl border-4 border-primary/40 bg-background focus:border-primary outline-none font-display"
-                    />
+    <button
+      type="button"
+      disabled={!c.name?.trim()}
+      onClick={() => setStep(1)}
+      className="character-name-continue"
+    >
+      <img
+        src={continueBtn}
+        alt="Continue"
+      />
+    </button>
 
-                    <div className="text-center mt-4">
-
-                      <button
-                        disabled={!c.name?.trim()}
-                        onClick={() => setStep(1)}
-                        className="transition-transform hover:scale-105 active:scale-95 disabled:opacity-40"
-                      >
-
-                        <img
-                          src={continueBtn}
-                          alt="Continue"
-                          className="w-[clamp(145px,35vw,208px)] h-auto object-contain"
-                        />
-
-                      </button>
-
-                    </div>
-
-                  </div>
-
-                )}
+  </div>
+)}
 
                 {/* STEP 1 – AGE */}
 
                 {step === 1 && (
 
-                  <div className="space-y-6">
+                  <div className="character-age-step space-y-4">
 
                     <h2 className="text-xl sm:text-2xl font-display text-center">
                       How old are you?
                     </h2>
 
-                    <div className="grid grid-cols-3 sm:flex sm:flex-wrap justify-center gap-3 sm:gap-4">
+                   <div className="age-selection-step grid grid-cols-3 sm:grid-cols-6 justify-items-center gap-3 sm:gap-4">
 
-                      {AGES.map((a) => (
+  {AGES.map((a) => (
+    <motion.button
+      key={a}
+      whileHover={{ scale: 1.08 }}
+      whileTap={{ scale: 0.95 }}
+      onClick={() => setField("age", a)}
+      className={`age-option rounded-full aspect-square flex items-center justify-center font-display border-4 ${
+        c.age === a
+          ? "bg-primary text-primary-foreground border-primary"
+          : "bg-card border-border text-foreground"
+      }`}
+    >
+      {a}
+    </motion.button>
+  ))}
 
-                        <motion.button
-                          key={a}
-                          whileHover={{ scale: 1.08 }}
-                          whileTap={{ scale: 0.95 }}
-                          onClick={() => setField("age", a)}
-                          className={`w-full sm:w-20 md:w-24 aspect-square max-w-[85px] sm:max-w-none mx-auto rounded-2xl sm:rounded-3xl text-3xl sm:text-4xl font-display border-4 ${
-                            c.age === a
-                              ? "bg-primary text-primary-foreground border-primary"
-                              : "bg-card border-border"
-                          }`}
-                        >
-                          {a}
-
-                        </motion.button>
-
-                      ))}
-
-                    </div>
+</div>
 
                   </div>
 
                 )}
 
-                {/* STEP 2 – GENDER */}
+                
+{/* STEP 2 – GENDER */}
 
-                {step === 2 && (
+{step === 2 && (
+  <div className="gender-selection-step">
 
-                  <div className="space-y-6">
+    <h2 className="text-xl sm:text-2xl font-display text-center">
+      Boy or Girl?
+    </h2>
 
-                    <h2 className="text-xl sm:text-2xl font-display text-center">
-                      Boy or Girl?
-                    </h2>
+    <div className="gender-selection-grid">
 
-                    <div className="grid grid-cols-2 justify-center gap-3 sm:gap-6 max-w-xl mx-auto">
+      {(["boy", "girl"] as Gender[]).map((g) => (
+        <motion.button
+          key={g}
+          whileHover={{ scale: 1.04 }}
+          whileTap={{ scale: 0.95 }}
+          onClick={() => setField("gender", g)}
+          className={`gender-selection-option ${
+            c.gender === g
+              ? "border-primary bg-primary/10"
+              : "border-border bg-card"
+          }`}
+        >
 
-                      {(["boy", "girl"] as Gender[]).map((g) => (
+          <img
+            src={g === "boy" ? boySelect : girlSelect}
+            alt={g}
+          />
 
-                        <motion.button
-                          key={g}
-                          whileHover={{ scale: 1.04 }}
-                          whileTap={{ scale: 0.95 }}
-                          onClick={() => setField("gender", g)}
-                          className={`min-w-0 p-2 sm:p-4 rounded-2xl sm:rounded-3xl border-4 ${
-                            c.gender === g
-                              ? "border-primary bg-primary/10"
-                              : "border-border bg-card"
-                          }`}
-                        >
+          <div className="text-lg sm:text-xl font-display capitalize mt-2">
+            {g}
+          </div>
 
-                          <img
-                            src={g === "boy" ? boySelect : girlSelect}
-                            alt={g}
-                            className="w-full h-auto aspect-square object-contain max-w-[220px] mx-auto"
-                          />
+        </motion.button>
+      ))}
 
-                          <div className="text-lg sm:text-xl font-display capitalize mt-2">
-                            {g}
-                          </div>
-
-                        </motion.button>
-
-                      ))}
-
-                    </div>
-
-                  </div>
-
-                )}
-
+    </div>
+  </div>
+)}
                 {/* STEP 3 – CHARACTER SELECTION */}
 
               {step === 3 && (

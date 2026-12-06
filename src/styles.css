@@ -976,3 +976,750 @@ body {
   }
 
 }
+/* =========================================
+   PATHIK — FULLY RESPONSIVE CHARACTER CREATOR
+========================================= */
+
+/* All screen sizes */
+
+.character-creator-screen {
+  width: 100%;
+  min-width: 0;
+  height: 100vh;
+  height: 100dvh;
+  overflow: hidden;
+  box-sizing: border-box;
+}
+
+.character-creator-content {
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+  gap: clamp(3px, 1.2vh, 12px);
+}
+
+.character-creator-card {
+  width: min(94%, 900px);
+  min-height: 0;
+  max-height: 82%;
+  box-sizing: border-box;
+}
+
+.character-creator-step-content {
+  min-height: 0;
+  max-height: 100%;
+}
+
+/* Character selection */
+
+.character-selection-step {
+  width: 100%;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+
+.character-selection-step .grid {
+  width: 100%;
+  min-height: 0;
+  align-items: center;
+  justify-content: center;
+}
+
+.character-selection-step img {
+  max-width: 100%;
+  height: clamp(65px, 20vh, 150px);
+  object-fit: contain;
+}
+
+/* Name and age inputs */
+
+.character-creator-card input,
+.character-creator-card select {
+  max-width: 100%;
+  box-sizing: border-box;
+}
+
+/* =========================================
+   MOBILE PORTRAIT
+========================================= */
+
+@media (max-width: 640px) {
+
+  .character-creator-screen {
+    position: fixed;
+    inset: 0;
+    padding: 5px;
+  }
+
+  .character-creator-content {
+    gap: 4px;
+    padding: 2px;
+  }
+
+  .character-creator-content h1 {
+    font-size: clamp(18px, 5vw, 25px);
+    margin: 0;
+  }
+
+  .character-creator-content > p {
+    font-size: clamp(10px, 2.8vw, 13px);
+    margin: 0;
+  }
+
+  .character-creator-card {
+    width: 100%;
+    max-height: 88%;
+    padding: 8px;
+    gap: 5px;
+  }
+
+  .character-creator-step-content {
+    width: 100%;
+    flex: 1;
+    overflow: hidden;
+  }
+
+  .character-selection-step {
+    gap: 5px;
+  }
+
+  .character-selection-step h2 {
+    font-size: clamp(14px, 4vw, 19px);
+    margin: 0;
+  }
+
+  .character-selection-step .grid {
+    gap: 6px;
+  }
+
+  .character-selection-step img {
+    height: clamp(65px, 15vh, 115px);
+  }
+
+  .character-creator-final {
+    bottom: 5px !important;
+  }
+
+  .character-creator-final img {
+    width: clamp(115px, 32vw, 165px);
+    max-height: 55px;
+    object-fit: contain;
+  }
+}
+
+/* =========================================
+   MOBILE LANDSCAPE
+========================================= */
+
+@media (max-width: 900px) and (max-height: 500px) {
+
+  .character-creator-screen {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100dvh;
+    padding: 3px 12px;
+    overflow: hidden;
+  }
+
+  .character-creator-content {
+    height: 100%;
+    gap: 2px;
+    padding: 2px;
+    justify-content: center;
+  }
+
+  .character-creator-content h1 {
+    font-size: clamp(15px, 4vh, 21px);
+    margin: 0;
+  }
+
+  .character-creator-content > p {
+    font-size: clamp(9px, 2.5vh, 12px);
+    margin: 0;
+  }
+
+  .character-creator-card {
+    width: min(96%, 850px);
+    max-height: 86%;
+    padding: 5px 12px;
+    gap: 3px;
+  }
+
+  .character-creator-step-content {
+    flex: 1;
+    min-height: 0;
+    overflow: hidden;
+  }
+
+  .character-selection-step {
+    gap: 3px;
+  }
+
+  .character-selection-step h2 {
+    font-size: clamp(12px, 3.5vh, 17px);
+    margin: 0;
+  }
+
+  .character-selection-step .grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+    align-items: center;
+  }
+
+  .character-selection-step img {
+    height: clamp(55px, 19vh, 90px);
+    width: auto;
+    max-width: 100%;
+    object-fit: contain;
+  }
+
+  .character-creator-final {
+    bottom: 3px !important;
+  }
+
+  .character-creator-final img {
+    width: clamp(100px, 22vw, 145px);
+    max-height: 42px;
+    object-fit: contain;
+  }
+}
+
+/* =========================================
+   VERY SHORT SCREENS
+========================================= */
+
+@media (max-height: 350px) {
+
+  .character-creator-content {
+    gap: 1px;
+  }
+
+  .character-creator-content h1 {
+    font-size: 14px;
+  }
+
+  .character-creator-card {
+    padding: 3px 8px;
+  }
+
+  .character-selection-step img {
+    height: 55px;
+  }
+
+  .character-creator-final img {
+    max-height: 32px;
+  }
+}
+/* =========================================
+   PATHIK — FINAL CHARACTER CREATOR ADJUSTMENTS
+========================================= */
+
+/* Name and age entry container */
+@media (max-width: 640px) {
+
+  .character-creator-card {
+    width: 92% !important;
+    max-height: 78% !important;
+    padding: 10px !important;
+    gap: 6px !important;
+  }
+
+  .character-creator-step-content {
+    min-height: 0;
+    padding: 3px;
+  }
+
+  .character-creator-card input,
+  .character-creator-card select {
+    width: 90%;
+    max-width: 300px;
+    min-height: 36px;
+    font-size: 14px;
+  }
+
+  /* Continue button inside name and age steps */
+  .character-creator-step-content button {
+    position: relative;
+    flex-shrink: 0;
+    max-width: 90%;
+    min-height: 36px;
+    margin: 5px auto;
+    padding: 6px 16px;
+  }
+
+  /* Boy and girl selection cards */
+  .character-selection-step .grid {
+    width: 92%;
+    margin-inline: auto;
+    gap: 8px;
+  }
+
+  .character-selection-step .grid > button {
+    min-width: 0;
+    max-width: 170px;
+    padding: 5px;
+  }
+
+  .character-selection-step img {
+    height: clamp(60px, 12vh, 95px);
+    max-width: 85%;
+    object-fit: contain;
+  }
+}
+
+/* Landscape mobile */
+@media (max-width: 900px) and (max-height: 500px) {
+
+  .character-creator-card {
+    width: 85% !important;
+    max-height: 76% !important;
+    padding: 5px 10px !important;
+  }
+
+  .character-creator-step-content button {
+    min-height: 30px;
+    margin: 2px auto;
+    padding: 4px 12px;
+  }
+
+  .character-selection-step .grid {
+    width: 85%;
+    gap: 10px;
+  }
+
+  .character-selection-step .grid > button {
+    max-width: 145px;
+    padding: 3px;
+  }
+
+  .character-selection-step img {
+    height: clamp(45px, 15vh, 75px);
+  }
+}
+/* NAME ENTRY — CENTERED RESPONSIVE LAYOUT */
+
+@media (max-width: 900px) {
+
+  .character-creator-card {
+    margin-inline: auto !important;
+    position: relative;
+    left: auto;
+    right: auto;
+  }
+
+  /* Center the name-entry content */
+  .character-creator-step-content {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    gap: 8px;
+  }
+
+  /* Name input */
+  .character-creator-step-content input {
+    display: block;
+    width: min(85%, 280px);
+    margin: 0 auto;
+    text-align: center;
+  }
+
+  /* Continue button */
+  .character-creator-step-content button {
+    display: block;
+    position: relative !important;
+    width: auto;
+    min-width: 105px;
+    max-width: 145px;
+    min-height: 32px;
+    margin: 8px auto 0 !important;
+    padding: 6px 16px;
+    font-size: 13px;
+    flex-shrink: 0;
+  }
+}
+
+/* Smaller landscape screens */
+@media (max-width: 900px) and (max-height: 500px) {
+  .character-creator-card {
+    max-height: 80% !important;
+  }
+
+  .character-creator-step-content {
+    gap: 4px;
+  }
+
+  .character-creator-step-content button {
+    min-height: 28px;
+    margin-top: 4px !important;
+    padding: 4px 12px;
+  }
+}
+@media (max-width: 900px) {
+
+  .character-creator-card {
+    position: relative !important;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: center !important;
+    height: auto !important;
+    min-height: 0 !important;
+    overflow: hidden !important;
+    margin: auto !important;
+  }
+
+  .character-creator-step-content {
+    position: relative !important;
+    width: 100% !important;
+    height: auto !important;
+    min-height: 0 !important;
+    flex: 0 1 auto !important;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: center !important;
+    overflow: visible !important;
+    gap: 8px !important;
+  }
+
+  .character-creator-step-content input {
+    width: min(85%, 280px) !important;
+    margin: 0 auto !important;
+  }
+
+  .character-creator-step-content button {
+    position: static !important;
+    transform: none !important;
+    display: block !important;
+    width: auto !important;
+    min-width: 100px !important;
+    max-width: 130px !important;
+    min-height: 30px !important;
+    margin: 6px auto 0 !important;
+    padding: 5px 14px !important;
+    flex-shrink: 0 !important;
+  }
+}
+/* =========================================
+   PATHIK — NAME ENTRY RESPONSIVE FIX
+========================================= */
+
+.character-name-step {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(8px, 2vh, 14px);
+  padding: 8px 12px;
+  text-align: center;
+  box-sizing: border-box;
+}
+
+.character-name-label {
+  display: block;
+  width: 100%;
+  font-family: var(--font-display);
+  font-size: clamp(17px, 3vw, 25px);
+  line-height: 1.2;
+  text-align: center;
+  margin: 0;
+}
+
+.character-name-input {
+  display: block;
+  width: min(85%, 320px);
+  height: clamp(45px, 9vh, 65px);
+  padding: 8px 14px;
+  font-size: clamp(15px, 2.5vw, 21px);
+  text-align: center;
+  border: 3px solid oklch(0.7 0.2 50 / 40%);
+  border-radius: 18px;
+  background: var(--background);
+  outline: none;
+  box-sizing: border-box;
+}
+
+.character-name-continue {
+  position: relative !important;
+  display: flex !important;
+  align-items: center;
+  justify-content: center;
+  width: clamp(105px, 22vw, 155px);
+  min-width: 0 !important;
+  max-width: 155px !important;
+  height: auto;
+  min-height: 0 !important;
+  padding: 0 !important;
+  margin: 0 auto !important;
+  transform: none;
+  flex-shrink: 0;
+}
+
+.character-name-continue img {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 48px;
+  object-fit: contain;
+}
+
+.character-name-continue:disabled {
+  opacity: 0.4;
+}
+
+/* Center name content inside the card */
+
+.character-creator-step-content:has(.character-name-step) {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  flex: 1;
+  min-height: 0;
+}
+
+/* Mobile portrait */
+
+@media (max-width: 640px) {
+  .character-name-step {
+    gap: 8px;
+    padding: 5px;
+  }
+
+  .character-name-input {
+    width: min(85%, 280px);
+    height: 45px;
+  }
+
+  .character-name-continue {
+    width: clamp(105px, 30vw, 135px);
+  }
+}
+
+/* Mobile landscape */
+
+@media (max-width: 900px) and (max-height: 500px) {
+  .character-name-step {
+    gap: 5px;
+    padding: 3px;
+  }
+
+  .character-name-label {
+    font-size: 17px;
+  }
+
+  .character-name-input {
+    height: 38px;
+  }
+
+  .character-name-continue {
+    width: 105px;
+  }
+
+  .character-name-continue img {
+    max-height: 34px;
+  }
+}
+/* AGE SELECTION — RESPONSIVE BOXES */
+
+.character-age-step .grid button {
+  width: clamp(75px, 15vw, 105px) !important;
+  height: clamp(75px, 15vw, 105px) !important;
+  max-width: none !important;
+  aspect-ratio: 1 / 1;
+  font-size: clamp(26px, 4vw, 38px);
+  border-radius: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Mobile portrait */
+@media (max-width: 640px) {
+  .character-age-step .grid {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px !important;
+  }
+
+  .character-age-step .grid button {
+    width: clamp(72px, 20vw, 90px) !important;
+    height: clamp(72px, 20vw, 90px) !important;
+  }
+}
+
+/* Mobile landscape */
+@media (max-width: 900px) and (max-height: 500px) {
+  .character-age-step .grid {
+    gap: 8px !important;
+  }
+
+  .character-age-step .grid button {
+    width: clamp(55px, 11vh, 70px) !important;
+    height: clamp(55px, 11vh, 70px) !important;
+    font-size: 25px;
+  }
+}
+/* =========================================
+   PATHIK — AGE AND GENDER SELECTION
+========================================= */
+
+/* AGE SELECTION */
+
+.character-age-step {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: clamp(12px, 3vh, 24px);
+}
+
+.age-selection-step {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  justify-items: center;
+  align-items: center;
+  gap: 12px;
+}
+
+.age-option {
+  width: clamp(65px, 10vw, 82px);
+  height: clamp(65px, 10vw, 82px);
+  border-radius: 50%;
+  font-size: clamp(25px, 3vw, 34px);
+  font-weight: 700;
+  color: #542b16;
+  background: #fffaf0;
+  border: 4px solid #e8c9a5;
+  box-shadow: 0 4px 10px rgba(80, 45, 20, 0.16);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+/* GENDER SELECTION */
+
+.gender-selection-step {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+}
+
+.gender-selection-grid {
+  width: 100%;
+  max-width: 540px;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(12px, 3vw, 24px);
+  align-items: stretch;
+}
+
+.gender-selection-option {
+  width: 100%;
+  min-width: 0;
+  min-height: 0;
+  padding: clamp(8px, 2vw, 18px);
+  border-width: 4px;
+  border-radius: 24px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  box-shadow: 0 4px 12px rgba(80, 45, 20, 0.13);
+}
+
+.gender-selection-option img {
+  width: 100%;
+  height: clamp(90px, 22vh, 175px);
+  object-fit: contain;
+}
+
+/* MOBILE PORTRAIT */
+
+@media (max-width: 640px) {
+  .age-option {
+    width: clamp(60px, 17vw, 74px);
+    height: clamp(60px, 17vw, 74px);
+    font-size: 27px;
+  }
+
+  .gender-selection-option img {
+    height: clamp(85px, 17vh, 125px);
+  }
+}
+
+/* MOBILE LANDSCAPE */
+
+@media (max-width: 900px) and (max-height: 500px) {
+  .character-age-step {
+    gap: 8px;
+  }
+
+  .age-selection-step {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 6px;
+  }
+
+  .age-option {
+    width: clamp(48px, 9vh, 64px);
+    height: clamp(48px, 9vh, 64px);
+    font-size: 23px;
+  }
+
+  .gender-selection-step {
+    gap: 5px;
+  }
+
+  .gender-selection-option {
+    padding: 5px 10px;
+    border-radius: 18px;
+  }
+
+  .gender-selection-option img {
+    height: clamp(65px, 17vh, 95px);
+  }
+}
+/* MAKE CHARACTER PICTURES LARGER */
+@media (max-width: 640px) {
+  .character-selection-step img {
+    height: clamp(110px, 23dvh, 165px) !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    object-fit: contain !important;
+  }
+
+  .character-selection-step .grid {
+    width: 100%;
+    gap: 10px;
+  }
+
+  .character-selection-step button {
+    padding: 6px;
+  }
+}
+
+/* TABLET AND DESKTOP */
+@media (min-width: 641px) {
+  .character-selection-step img {
+    height: clamp(160px, 25dvh, 240px) !important;
+    object-fit: contain !important;
+  }
+}
