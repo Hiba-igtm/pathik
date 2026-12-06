@@ -391,12 +391,6 @@ body {
 
 /* Character animation */
 
-.journey-character {
-  position: fixed;
-  bottom: 0;
-  z-index: 100100;
-  pointer-events: none;
-}
 
 .journey-character video {
   height: clamp(180px, 40vh, 384px);
@@ -407,13 +401,6 @@ body {
 
 /* Scholar animation */
 
-.journey-scholar {
-  position: fixed;
-  right: 30px;
-  bottom: 0;
-  z-index: 100;
-  pointer-events: none;
-}
 
 .journey-scholar video {
   height: clamp(180px, 40vh, 384px);
@@ -487,24 +474,6 @@ body {
 
 @media (max-width: 640px) {
 
-  .journey-character {
-    left: -2rem !important;
-  }
-
-  .journey-character video {
-    height: clamp(150px, 30vh, 240px);
-    max-width: 40vw;
-  }
-
-  .journey-scholar {
-    right: 0 !important;
-  }
-
-  .journey-scholar video {
-    height: clamp(160px, 32vh, 250px);
-    max-width: 42vw;
-  }
-
   /* Choice buttons */
 
   .journey-choice {
@@ -541,12 +510,13 @@ body {
     right: 2%;
   }
 
-  /* Continue buttons */
-
-  .journey-action {
-    right: 12px;
-    bottom: max(12px, env(safe-area-inset-bottom));
-  }
+/* Continue buttons */
+.journey-action {
+  position: fixed !important;
+  z-index: 100100 !important;
+  right: 12px;
+  bottom: max(12px, env(safe-area-inset-bottom));
+}
 
   /* Stop information */
 
@@ -574,14 +544,7 @@ body {
 
 @media (min-width: 641px) and (max-width: 1024px) {
 
-  .journey-character video {
-    height: 32vh;
-  }
-
-  .journey-scholar video {
-    height: 34vh;
-  }
-
+  
   .journey-choice {
     width: clamp(130px, 20vw, 180px);
   }
@@ -598,10 +561,7 @@ body {
 
 @media (max-height: 500px) and (max-width: 900px) {
 
-  .journey-character video,
-  .journey-scholar video {
-    height: 38vh;
-  }
+ 
 
   .journey-choice,
   .journey-answer {
@@ -635,23 +595,13 @@ body {
     bottom: 0 !important;
   }
 
-  .journey-character video {
-    height: 32vh !important;
-    max-width: 28vw !important;
-    object-fit: contain !important;
-  }
 
   .journey-scholar {
     right: 0 !important;
     bottom: 0 !important;
   }
 
-  .journey-scholar video {
-    height: 32vh !important;
-    max-width: 28vw !important;
-    object-fit: contain !important;
-  }
-
+ 
   .journey-choice,
 .journey-answer {
   bottom: 23% !important;
@@ -957,4 +907,72 @@ body {
     height: auto;
     object-fit: contain;
   }
+}
+
+
+/* Keep both characters at the bottom */
+.journey-character,
+.journey-scholar {
+  bottom: 0 !important;
+  overflow: visible !important;
+}
+/* =========================================
+   PATHIK — RESPONSIVE CHARACTER VIDEOS
+========================================= */
+
+.journey-character,
+.journey-scholar {
+  position: fixed !important;
+  bottom: 0 !important;
+  z-index: 100100 !important;
+  pointer-events: none;
+  overflow: visible !important;
+}
+
+.journey-character {
+  left: 0 !important;
+}
+
+.journey-scholar {
+  right: 0 !important;
+}
+
+.journey-character video,
+.journey-scholar video {
+  display: block;
+
+  width: auto !important;
+  height: clamp(140px, 33dvh, 380px) !important;
+
+  max-width: 42vw !important;
+  max-height: 42dvh !important;
+
+  object-fit: contain !important;
+  object-position: bottom center;
+
+  transform: none !important;
+  transform-origin: bottom center;
+}
+
+/* Mobile */
+@media (max-width: 640px) {
+
+  .journey-character video,
+  .journey-scholar video {
+    height: clamp(110px, 25dvh, 230px) !important;
+    max-width: 44vw !important;
+    max-height: 30dvh !important;
+  }
+
+}
+
+/* Tablet */
+@media (min-width: 641px) and (max-width: 1024px) {
+
+  .journey-character video,
+  .journey-scholar video {
+    height: clamp(150px, 30dvh, 300px) !important;
+    max-width: 42vw !important;
+  }
+
 }

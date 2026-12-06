@@ -80,7 +80,27 @@ import kausambiMonestryBtn from "@/assets/monastery.png";
 import kausambiAnswer1 from "@/assets/Two rivers meeting.png";
 import kausambiAnswer2 from "@/assets/a tall snow mountain.png";
 import kausambiAnswer3 from "@/assets/a golden desert.png";
+// Pataliputra videos
+import pataliputraChoiceVideo from "@/assets/ptl choice scrn.mp4";
+import pataliputraPalaceVideo from "@/assets/pch1 palace.mp4";
+import pataliputraGardensVideo from "@/assets/pch2 palace gardens.mp4";
+import pataliputraQuestionVideo from "@/assets/ptl question board.mp4";
+import pataliputraFarewellVideo from "@/assets/ptl farewell.mp4";
 
+// Pataliputra choice buttons
+import palaceBtn from "@/assets/the palace.png";
+import gardensBtn from "@/assets/royal gardens.png";
+
+// Pataliputra answers
+import pataliputraAnswer1 from "@/assets/messages of peace and Kindness.png";
+import pataliputraAnswer2 from "@/assets/maps of trade routes.png";
+import pataliputraAnswer3 from "@/assets/food and spices.png";
+
+// Pataliputra minister animations and token
+import pataliputraMinisterSpeak from "@/assets/minister talks.webm";
+import pataliputraMinisterHold from "@/assets/minister token raise.webm";
+import pataliputraMinisterDown from "@/assets/minister lowers hand.webm";
+import pataliputraWaves from "@/assets/minister waves bye.webm";
 
 import boy1 from "@/assets/boy1 (1).png";
 import boy2 from "@/assets/boy2 (1).png";
@@ -105,6 +125,11 @@ const scholarAnimations: Record<
     speak: kausambiSpeak,
     hold: kausambiHold,
     down: kausambiDown,
+  },
+    pataliputra: {
+    speak: pataliputraMinisterSpeak,
+    hold: pataliputraMinisterHold,
+    down: pataliputraMinisterDown,
   },
 };
 const getIntroCharacter = (characterId?: string) => {
@@ -196,6 +221,7 @@ type Phase =
   | { kind: "stop"; stopIndex: number; step: StopStep }
   | { kind: "diary"; stopIndex: number }
   | { kind: "complete" }
+  | { kind: "finalFarewell" }
   | { kind: "activities" };
 
 type StopStep =
@@ -231,28 +257,20 @@ const [selectedCharacter, setSelectedCharacter] = useState<any>(null);
 })
   };
 const onStopComplete = (i: number) => {
-  console.log("STEP 4: onStopComplete called");
-  console.log("Completed index:", i);
-  console.log("Completed stop:", route.stops[i]?.id);
-
   const nextIndex = i + 1;
 
-  console.log("Next index:", nextIndex);
-  console.log("Next stop:", route.stops[nextIndex]?.id);
-
   if (nextIndex < route.stops.length) {
-    console.log("STEP 5: Switching to travel screen");
-
     setPhase({
       kind: "travel",
       fromStopIndex: i,
       toStopIndex: nextIndex,
     });
   } else {
-    console.log("Journey complete");
-
+    // After Pataliputra, travel to the fifth map position.
     setPhase({
-      kind: "complete",
+      kind: "travel",
+      fromStopIndex: i,
+      toStopIndex: route.stops.length,
     });
   }
 };
@@ -347,15 +365,20 @@ return (
     )}
 {phase.kind === "travel" && (
   <TravelScreen
-    key={`${phase.fromStopIndex}-${phase.toStopIndex}`}
-    route={route}
-    fromIndex={phase.fromStopIndex}
-    toIndex={phase.toStopIndex}
-    character={selectedCharacter}
-    onArrive={() => {
+  key={`${phase.fromStopIndex}-${phase.toStopIndex}`}
+  route={route}
+  fromIndex={phase.fromStopIndex}
+  toIndex={phase.toStopIndex}
+  character={selectedCharacter}
+  isFinalDestination={phase.toStopIndex >= route.stops.length}
+  onArrive={() => {
+    if (phase.toStopIndex >= route.stops.length) {
+      setPhase({ kind: "finalFarewell" });
+    } else {
       goToStop(phase.toStopIndex);
-    }}
-  />
+    }
+  }}
+/>
 )}
 
     {/* Keep your travel, diary, complete, activities screens here */}
@@ -467,17 +490,17 @@ return (
   <section className="fixed inset-0 z-[99999] w-full h-[100dvh] overflow-hidden bg-black">
     {/* Full-screen intro video */}
     <video
-      ref={videoRef}
-      src={getRouteIntroVideo(route.id)}
-      autoPlay
-      playsInline
-      preload="auto"
-      className="absolute inset-0 w-full h-full object-cover"
-      style={{
-  width: "100%",
-  height: "100%",
-  objectFit: "cover",
-}}
+  ref={videoRef}
+  src={getRouteIntroVideo(route.id)}
+  autoPlay
+  playsInline
+  preload="auto"
+  className="absolute inset-0 w-full h-full object-cover"
+  style={{
+    width: "100%",
+    height: "100%",
+    objectFit: "cover",
+  }}
       onEnded={() => {
         setVideoFinished(true);
         setShowButton(true);
@@ -485,20 +508,22 @@ return (
     />
 
     {/* Begin Walking button */}
-    <div className="fixed inset-0 z-[10001] pointer-events-none">
+    {showButton && (
+  <div className="fixed inset-0 z-[10001] pointer-events-none">
+    
       <div className="absolute bottom-4 right-4 sm:bottom-8 sm:right-8 pointer-events-auto">
         <button onClick={onStart}>
           <img
             src={beginWalkingBtn}
             alt="Begin Walking"
-          className="w-36 sm:w-52 lg:w-72 h-auto"
+          className="w-[clamp(110px,22vw,280px)] h-auto object-contain"
           />
-        </button>
+         </button>
       </div>
     </div>
+  )}
   </section>
 );
-
 }
 
 function InterludeScreen({
@@ -603,8 +628,11 @@ const [showVideoContinue, setShowVideoContinue] = useState(false);
     {/* Scene */}
 <div
   className={
-  stop.id === "taxila" || stop.id === "mathura" || stop.id === "kausambi"
-  ? "journey-fullscreen relative w-full h-[100dvh] overflow-hidden"
+  stop.id === "taxila" ||
+  stop.id === "mathura" ||
+  stop.id === "kausambi" ||
+  stop.id === "pataliputra"
+    ? "journey-fullscreen relative w-full h-[100dvh] overflow-hidden"
     : "relative mx-auto w-full max-w-5xl min-h-[80vh] overflow-hidden rounded-3xl border-4 border-border shadow-2xl"
 }
 >
@@ -615,11 +643,14 @@ const [showVideoContinue, setShowVideoContinue] = useState(false);
       src={stop.video}
       autoPlay
       playsInline
-      className={
-  stop.id === "taxila" || stop.id === "mathura" || stop.id === "kausambi"
+className={
+  stop.id === "taxila" ||
+  stop.id === "mathura" ||
+  stop.id === "kausambi" ||
+  stop.id === "pataliputra"
     ? "fixed inset-0 w-screen h-screen object-cover"
     : "absolute inset-0 w-screen h-screen object-cover"
-}
+}  
       onEnded={() => {
         setShowVideoContinue(true);
       }}
@@ -647,48 +678,55 @@ const [showVideoContinue, setShowVideoContinue] = useState(false);
  <div
   className="journey-character"
   style={{
-    left: "-180px",
+    left: "0px",
     bottom: "0px",
   }}
 >
     <video
-      src={getCharacterVideo(character?.characterId)}
-      autoPlay
-      loop
-      muted
-      playsInline
-      className="h-96 w-auto object-contain"
-    />
+  src={getCharacterVideo(character?.characterId)}
+  autoPlay
+  loop
+  muted
+  playsInline
+  className="!h-[33.333dvh] !w-auto !max-w-none object-contain"
+  style={{
+    height: "33.333dvh",
+    width: "auto",
+    maxHeight: "33.333dvh",
+    maxWidth: "none",
+  }}
+/>
   </div>
 )}
-{showScholar && (
-  <div
-    className="journey-scholar"
-    style={{
-      right: "30px",
-      bottom: "0px",
-    }}
-  >
-    {step !== "goodbye" ? (
-      <video
-        key={`${stop.id}-${scholar.speak}`}
-        src={scholar.speak}
-        autoPlay
-        loop
-        muted
-        playsInline
-        className="h-96 w-auto object-contain"
-      />
-    ) : (
-      <ScholarGoodbye
-        tokenImage={stop.token.image}
-        holdVideo={scholar.hold}
-        downVideo={scholar.down}
-      />
-    )}
+{showScholar &&
+  step !== "goodbye" &&
+  step !== "token" &&
+  step !== "scholar" && (
+ <div
+  className="journey-scholar"
+  style={{
+    right: "30px",
+    bottom: "0px",
+    zIndex: 10,
+  }}
+>
+<video
+  key={`${stop.id}-${scholar.speak}`}
+  src={scholar.speak}
+  autoPlay
+  loop
+  muted
+  playsInline
+  className="!h-[33.333dvh] !w-auto !max-w-none object-contain"
+  style={{
+    height: "33.333dvh",
+    width: "auto",
+    maxHeight: "33.333dvh",
+    maxWidth: "none",
+  }}
+/>
   </div>
 )}
-
         {/* Taxila characters ONLY */}
         {stop.id === "taxila" && (
          <>
@@ -711,13 +749,7 @@ const [showVideoContinue, setShowVideoContinue] = useState(false);
             {stop.name}
           </h2>
         </div>
-<div
-  className={
-  stop.id === "taxila" || stop.id === "mathura" ||  stop.id === "kausambi"
-    ? "absolute inset-0 z-[10002] pointer-events-auto"
-    : "absolute inset-0 z-[100] pointer-events-auto"
-}
->
+<div className="absolute inset-0 z-[10050] pointer-events-auto">
   <StopBody
   taxilaVideoEnded={taxilaVideoEnded}
   route={route}
@@ -739,82 +771,116 @@ const [showVideoContinue, setShowVideoContinue] = useState(false);
 </div>
   );
 }
-
-
 function ScholarGoodbye({
   tokenImage,
   holdVideo,
   downVideo,
+  characterId,
+  onTokenCollected,
   onComplete,
 }: {
   tokenImage: string;
   holdVideo: string;
   downVideo: string;
-  onComplete?: () => void;
+  characterId?: string;
+  onTokenCollected: (name: string, image: string) => void;
+  onComplete: () => void;
 }) {
-  const [stage, setStage] = useState<0 | 1 | 2>(0);
+  const [stage, setStage] = useState<
+    0 | 1 | 2 | 3 | 4
+  >(0);
 
   return (
-    <>
-      {/* Stage 0: Merchant takes out and holds the token */}
+    <div className="fixed inset-0 z-[99999] overflow-hidden pointer-events-none">
+
+      {/* Stage 0: Minister raises token */}
       {stage === 0 && (
-        <video
-          key={holdVideo}
-          src={holdVideo}
-          autoPlay
-          muted
-          playsInline
-          onEnded={() => {
-            setStage(1);
-          }}
-          onError={(e) => {
-            console.error("Holding-token video failed:", holdVideo, e.currentTarget.error);
-          }}
-          className="h-96 w-auto object-contain"
-        />
-      )}
-
-      {/* Stage 1: Merchant puts his hand down */}
-      {stage === 1 && (
-        <video
-          key={downVideo}
-          src={downVideo}
-          autoPlay
-          muted
-          playsInline
-          onEnded={() => {
-            setStage(2);
-          }}
-          onError={(e) => {
-            console.error("Hands-down video failed:", downVideo, e.currentTarget.error);
-          }}
-          className="h-96 w-auto object-contain"
-        />
-      )}
-
-      {/* Stage 2: Glowing token popup */}
-      {stage === 2 && (
-        <div
-          className="fixed z-[9999]"
-          style={{
-            left: "50%",
-            top: "45%",
-            transform: "translate(-50%, -50%)",
-            pointerEvents: "none",
-          }}
-        >
-          <img
-            src={tokenImage}
-            alt="Collected heritage token"
-            className="animate-tokenGlow"
-            style={{ width: "200px" }}
-            onLoad={() => onComplete?.()}
+        <div className="absolute right-8 bottom-0">
+          <video
+            src={holdVideo}
+            autoPlay
+            muted
+            playsInline
+            onEnded={() => setStage(1)}
+            className="h-[33.333dvh] w-auto max-w-none object-contain"
           />
         </div>
       )}
-    </>
+
+      {/* Stage 1: Minister lowers hand */}
+      {stage === 1 && (
+        <div className="absolute right-8 bottom-0">
+          <video
+            src={downVideo}
+            autoPlay
+            muted
+            playsInline
+            onEnded={() => setStage(2)}
+            className="h-[33.333dvh] w-auto max-w-none object-contain"
+          />
+        </div>
+      )}
+
+      {/* Stage 2: Token appears */}
+      {stage === 2 && (
+        <div className="fixed inset-0 flex items-center justify-center">
+          <img
+            src={tokenImage}
+            alt="Pataliputra token"
+            className="w-48 animate-tokenGlow"
+            onAnimationEnd={() => {
+              onTokenCollected("Pataliputra Token", tokenImage);
+              setStage(3);
+            }}
+          />
+        </div>
+      )}
+
+      {/* Stage 3: Pataliputra farewell video */}
+      {stage === 3 && (
+        <video
+          src={pataliputraFarewellVideo}
+          autoPlay
+          playsInline
+          className="fixed inset-0 h-full w-full object-contain bg-black"
+          onEnded={() => setStage(4)}
+        />
+      )}
+
+      {/* Stage 4: Minister and selected character together */}
+      {stage === 4 && (
+        <>
+          <div className="absolute left-8 bottom-0">
+            <video
+              src={getCharacterVideo(characterId)}
+              autoPlay
+              loop
+              muted
+              playsInline
+              className="h-[33.333dvh] w-auto max-w-none object-contain"
+            />
+          </div>
+
+          <div className="absolute right-8 bottom-0">
+            <video
+              src={pataliputraMinisterSpeak}
+              autoPlay
+              loop
+              muted
+              playsInline
+              className="h-[33.333dvh] w-auto max-w-none object-contain"
+            />
+          </div>
+
+          <div className="absolute bottom-8 right-8 z-[100001] pointer-events-auto">
+            <PrimaryButton onClick={onComplete} />
+          </div>
+        </>
+      )}
+    </div>
   );
 }
+
 
 
 
@@ -888,34 +954,47 @@ const currentVideo =
       : selectedVideo === "option2"
       ? kausambiMonestryVideo
       : kausambiQuestionVideo
-
+    : stop.id === "pataliputra"
+    ? selectedVideo === "choice"
+      ? pataliputraChoiceVideo
+      : selectedVideo === "option1"
+      ? pataliputraPalaceVideo
+      : selectedVideo === "option2"
+      ? pataliputraGardensVideo
+      : pataliputraQuestionVideo
     : "";
 
 useEffect(() => {
-  const video = choiceVideoRef.current;
+  if (step !== "video") return;
 
+  const video = choiceVideoRef.current;
   if (!video) return;
 
-  video.load();
-
-  const playVideo = async () => {
-    try {
-      await video.play();
-    } catch (err) {
-      console.log("Video autoplay blocked:", err);
-    }
+  const playVideo = () => {
+    video.play().catch((err) => {
+      console.log("Video playback issue:", err);
+    });
   };
 
-  playVideo();
+  if (video.readyState >= 2) {
+    playVideo();
+  } else {
+    video.addEventListener("canplay", playVideo, { once: true });
+  }
 
-}, [selectedVideo]);
+  return () => {
+    video.removeEventListener("canplay", playVideo);
+  };
+}, [step, selectedVideo]);
     const [answeredCorrectly, setAnsweredCorrectly] = useState<boolean | null>(null);
     const [showHandsDown, setShowHandsDown] = useState(false);
 const [showTablet, setShowTablet] = useState(false);
 const [showContinue, setShowContinue] = useState(false);
   const [wrongTries, setWrongTries] = useState(0);
   const [showCelebration, setShowCelebration] = useState(false);
-  const [showHeritage, setShowHeritage] = useState(false);const [shuffledOptions, setShuffledOptions] = useState(stop.retention.options);
+  const [showHeritage, setShowHeritage] = useState(false);
+  const [heritageVideoEnded, setHeritageVideoEnded] = useState(false);
+  const [shuffledOptions, setShuffledOptions] = useState(stop.retention.options);
 const [choiceVideoEnded, setChoiceVideoEnded] = useState(false);
 const [selectedVideoEnded, setSelectedVideoEnded] = useState(false);
   const audioRef = useRef<HTMLAudioElement | null>(null);
@@ -1059,12 +1138,13 @@ if (step === "heritage") {
                 drop-shadow(0 0 45px ${route.hex})
               `,
             }}
-            onClick={() => {
-              setShowHeritage(true);
+           onClick={() => {
+  setHeritageVideoEnded(false);
+  setShowHeritage(true);
 
-              const audio = heritageAudioMap[stop.id];
-              if (audio) playAudio(audio);
-            }}
+  const audio = heritageAudioMap[stop.id];
+  if (audio) playAudio(audio);
+}}
           />
         </div>
       ) : (
@@ -1072,31 +1152,27 @@ if (step === "heritage") {
 <div
   className="fixed inset-0 z-[9999] flex items-center justify-center bg-black/80"
 >
-        <video
-src={stop.heritageVideo}
-autoPlay
+  <video
+  key={`${stop.id}-heritage`}
+  src={stop.heritageVideo}
+  autoPlay
   playsInline
+  onEnded={() => setHeritageVideoEnded(true)}
   className="w-[80%] h-[80%] object-contain animate-float-up"
-  onEnded={() => {
-    stopAudio();
-    setShowHeritage(false);
-    setStep("video");
-  }}
 />
 
-<div className="fixed bottom-8 left-0 right-0 flex justify-center z-[10000]">
-             <PrimaryButton
-  onClick={() => {
-    
-
-    stopAudio();
-    setShowHeritage(false);
-
-    // Go to the next screen
-    setStep("video");
-  }}
-/>
-            </div>
+{heritageVideoEnded && (
+  <div className="fixed bottom-8 left-0 right-0 flex justify-center z-[10000]">
+    <PrimaryButton
+      onClick={() => {
+        stopAudio();
+        setShowHeritage(false);
+        setHeritageVideoEnded(false);
+        setStep("video");
+      }}
+    />
+  </div>
+)}
           </div>
         </>
       )}
@@ -1173,29 +1249,22 @@ autoPlay
     </div>
   );
 }
-  if (step === "token") {
-    return (
-<div className="space-y-4  mt-75">
-  <div className="rounded-3xl border-2 border-border bg-card p-8 text-center shadow-md animate-token-pop">
-          <div className="mx-auto mb-3 grid h-32 w-32 place-items-center rounded-full text-6xl shadow-2xl" style={{ backgroundColor: route.hex + "33", color: route.hex, border: `4px solid ${route.hex}` }}>
-<img
-  src={stop.token.image}
-  alt={stop.token.name}
-  className="h-24 w-24 object-contain"
-/>          </div>
-          <p className="text-sm uppercase tracking-widest text-muted-foreground">You collected</p>
-          <p className="text-2xl font-bold" style={{ color: route.hex }}>{stop.token.name}</p>
-        </div>
-        <ElderBubble emoji={stop.elderEmoji} name={stop.elder} lines={[stop.token.line]} color={route.hex} />
-<div className="absolute bottom-21 right-18 z-50">
-            <PrimaryButton
-  onClick={() => {
-    console.log("STEP 3: Token Continue clicked");
-    console.log("Current stop:", stop.id);
-    console.log("Current stop index:", route.stops.findIndex(
-      (s) => s.id === stop.id
-    ));
-
+if (step === "token") {
+  return (
+    <TokenCollectionScreen
+  backgroundImage={stop.scene}
+  tokenImage={stop.token.image}
+  tokenName={stop.token.name}
+  tokenLine={stop.token.line}
+  routeColor={route.hex}
+  holdVideo={scholarAnimations[stop.id]?.hold ?? scholarHoldingTablet}
+  downVideo={scholarAnimations[stop.id]?.down ?? scholarHandsdown}
+  farewellVideo={
+    stop.id === "pataliputra"
+      ? pataliputraFarewellVideo
+      : undefined
+  }
+  onContinue={() => {
     stopAudio();
 
     onTokenCollected(
@@ -1205,10 +1274,151 @@ autoPlay
 
     onComplete();
   }}
-/>        </div>
+/>
+  );
+}
+function TokenCollectionScreen({
+  backgroundImage,
+  tokenImage,
+  tokenName,
+  tokenLine,
+  routeColor,
+  holdVideo,
+  downVideo,
+  farewellVideo,
+  onContinue,
+}: {
+  backgroundImage: string;
+  tokenImage: string;
+  tokenName: string;
+  tokenLine: string;
+  routeColor: string;
+  holdVideo: string;
+  downVideo: string;
+  farewellVideo?: string;
+  onContinue: () => void;
+}) {
+  const [showToken, setShowToken] = useState(false);
+const [showFarewell, setShowFarewell] = useState(false);
+const [farewellEnded, setFarewellEnded] = useState(false);
+    return (
+  <div className="fixed inset-0 z-[99999] overflow-hidden bg-black">
+    {/* Stop background */}
+    <img
+      src={backgroundImage}
+      alt=""
+      className="absolute inset-0 h-full w-full object-cover"
+    />
+
+    {/* Slight dark overlay */}
+    <div className="absolute inset-0 bg-black/20" />
+
+      {/* Scholar holds the token */}
+      {!showToken && (
+        <div className="absolute right-8 bottom-0">
+          <video
+            src={holdVideo}
+            autoPlay
+            muted
+            playsInline
+            onEnded={() => setShowToken(true)}
+className="h-[clamp(240px,55dvh,560px)] w-auto max-w-none object-contain"            
+          />
+        </div>
+      )}
+
+      {/* Token popup + scholar hands-down animation together */}
+      {showToken && (
+        <>
+          {/* Scholar hands down */}
+          <div className="absolute right-8 bottom-0">
+            <video
+              src={downVideo}
+              autoPlay
+              loop
+              muted
+className="h-[clamp(240px,55dvh,560px)] w-auto max-w-none object-contain"
+            playsInline
+              
+            />
+          </div>
+
+          {/* Large glowing token */}
+          <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
+            <div className="flex flex-col items-center">
+              <img
+                src={tokenImage}
+                alt={tokenName}
+                className="h-auto max-h-[clamp(140px,35dvh,280px)] w-auto max-w-[70vw] object-contain drop-shadow-[0_0_20px_rgba(255,200,50,1)]"
+              />
+
+              <h2
+                className="mt-2 text-3xl font-bold text-center"
+                style={{
+                  color: routeColor,
+                  textShadow: "0 2px 8px black",
+                }}
+              >
+                {tokenName}
+              </h2>
+
+              <p className="mt-2 text-lg text-white text-center">
+                {tokenLine}
+              </p>
+            </div>
+          </div>
+
+        {/* Continue after token popup */}
+{!showFarewell && (
+  <div className="absolute bottom-8 right-8 z-[100001]">
+    <PrimaryButton
+      onClick={() => {
+        if (farewellVideo) {
+          setShowFarewell(true);
+        } else {
+          onContinue();
+        }
+      }}
+    />
+  </div>
+)}
+
+{/* Pataliputra farewell video */}
+{showFarewell && (
+  <>
+    <video
+      key="pataliputra-farewell"
+      src={farewellVideo}
+      autoPlay
+      playsInline
+      className="absolute inset-0 h-full w-full object-cover"
+      onEnded={() => setFarewellEnded(true)}
+    />
+
+    <div className="fixed right-0 bottom-0 z-[100001] pointer-events-none">
+      <video
+        key="pataliputra-minister-waving"
+        src={pataliputraWaves}
+        autoPlay
+        loop
+        muted
+        playsInline
+        className="h-[480px] w-auto object-contain"
+      />
+    </div>
+
+    {farewellEnded && (
+      <div className="fixed bottom-8 right-8 z-[100002]">
+        <PrimaryButton onClick={onContinue} />
       </div>
-    );
-  }
+    )}
+  </>
+)}
+        </>
+      )}
+    </div>
+  );
+}
 if (step === "video") {
 
  let currentVideo = "";
@@ -1243,6 +1453,16 @@ if (stop.id === "kausambi") {
       ? kausambiMonestryVideo
       : kausambiQuestionVideo;
 }
+if (stop.id === "pataliputra") {
+  currentVideo =
+    selectedVideo === "choice"
+      ? pataliputraChoiceVideo
+      : selectedVideo === "option1"
+      ? pataliputraPalaceVideo
+      : selectedVideo === "option2"
+      ? pataliputraGardensVideo
+      : pataliputraQuestionVideo;
+}
 return (
   <div className="fixed inset-0 z-[10000] pointer-events-none">
 <video
@@ -1251,9 +1471,13 @@ return (
   src={currentVideo}
   autoPlay
   playsInline
-  muted={false}
   preload="auto"
-className="absolute inset-0 h-full w-full object-cover z-0 pointer-events-none"
+  onCanPlay={(e) => {
+    e.currentTarget.play().catch((err) => {
+      console.log("Choice video playback issue:", err);
+    });
+  }}
+  className="absolute inset-0 h-full w-full object-cover z-0 pointer-events-none"
  onEnded={() => {
   console.log("ENDED:", selectedVideo, "STOP:", stop.id);
 
@@ -1355,14 +1579,14 @@ className="absolute inset-0 h-full w-full object-cover z-0 pointer-events-none"
       <>
         <button
           onClick={() => {
-            setSelectedVideo("option1");
+            setSelectedVideo("option2");
             setChoiceVideoEnded(false);
             setSelectedVideoEnded(false);
           }}
           className="journey-choice journey-choice-left"
         >
           <img
-            src={templeBtn}
+            src={sculptorBtnMathura}
             alt="Temple"
             className="w-48"
           />
@@ -1370,14 +1594,14 @@ className="absolute inset-0 h-full w-full object-cover z-0 pointer-events-none"
 
         <button
           onClick={() => {
-            setSelectedVideo("option2");
+            setSelectedVideo("option1");
             setChoiceVideoEnded(false);
             setSelectedVideoEnded(false);
           }}
           className="journey-choice journey-choice-right"
         >
           <img
-            src={sculptorBtnMathura}
+            src={templeBtn}
             alt="Sculptor"
             className="w-48"
           />
@@ -1386,7 +1610,43 @@ className="absolute inset-0 h-full w-full object-cover z-0 pointer-events-none"
     )}
   </>
 )}
+{/* PATALIPUTRA CHOICE BUTTONS */}
+{/* PATALIPUTRA CHOICE BUTTONS */}
+{stop.id === "pataliputra" && selectedVideo === "choice" && (
+  <>
+    <button
+      onClick={() => {
+        setSelectedVideo("option1");
+        setChoiceVideoEnded(false);
+        setSelectedVideoEnded(false);
+        setAnsweredCorrectly(null);
+      }}
+      className="journey-choice journey-choice-left"
+    >
+      <img
+        src={palaceBtn}
+        alt="The Palace"
+        className="w-48"
+      />
+    </button>
 
+    <button
+      onClick={() => {
+        setSelectedVideo("option2");
+        setChoiceVideoEnded(false);
+        setSelectedVideoEnded(false);
+        setAnsweredCorrectly(null);
+      }}
+      className="journey-choice journey-choice-right"
+    >
+      <img
+        src={gardensBtn}
+        alt="Royal Gardens"
+        className="w-48"
+      />
+    </button>
+  </>
+)}
 {selectedVideoEnded &&
  selectedVideo !== "choice" &&
  selectedVideo !== "retention" && (
@@ -1514,7 +1774,43 @@ className="absolute inset-0 h-full w-full object-cover z-0 pointer-events-none"
         </button>
       </>
     )}
+{/* PATALIPUTRA QUESTION */}
+{stop.id === "pataliputra" && (
+  <>
+    <button
+      onClick={() => setAnsweredCorrectly(true)}
+      className="journey-answer journey-answer-1"
+    >
+      <img
+        src={pataliputraAnswer1}
+        alt="Messages of peace and kindness"
+        className="w-52"
+      />
+    </button>
 
+    <button
+      onClick={() => setAnsweredCorrectly(false)}
+      className="journey-answer journey-answer-2"
+    >
+      <img
+        src={pataliputraAnswer2}
+        alt="Maps of trade routes"
+        className="w-52"
+      />
+    </button>
+
+    <button
+      onClick={() => setAnsweredCorrectly(false)}
+      className="journey-answer journey-answer-3"
+    >
+      <img
+        src={pataliputraAnswer3}
+        alt="Food and spices"
+        className="w-52"
+      />
+    </button>
+  </>
+)}
     {/* CORRECT ANSWER */}
   {answeredCorrectly === true && (
   <div className="fixed inset-0 z-[100000] flex flex-col items-center justify-center bg-black/40">
@@ -1530,11 +1826,8 @@ onClick={() => {
   setAnsweredCorrectly(null);
   setSelectedVideo("choice");
 
-  if (stop.id === "kausambi") {
-    setStep("goodbye");
-  } else {
-    setStep("goodbye");
-  }
+  // Start the scholar/minister token animation directly
+  setStep("token");
 }}
 
 
@@ -1570,6 +1863,9 @@ onClick={() => {
 
 
 if (step === "goodbye") {
+
+
+
   return (
     <div className="space-y-4">
       <ElderBubble
@@ -1581,22 +1877,17 @@ if (step === "goodbye") {
 
       {showGoodbyeContinue && (
         <div className="absolute bottom-25 right-18 z-50">
-       
-            <PrimaryButton
+          <PrimaryButton
             onClick={() => {
-  console.log("STEP 2: Goodbye Continue clicked");
-
-  stopAudio();
-  setStep("token");
-}}
+              stopAudio();
+              setStep("token");
+            }}
           />
-        
         </div>
       )}
     </div>
   );
 }
-
 return null;
 }
 function TravelScreen({
@@ -1604,12 +1895,14 @@ function TravelScreen({
   fromIndex,
   toIndex,
   character,
+  isFinalDestination,
   onArrive,
 }: {
   route: RouteData;
   fromIndex: number;
   toIndex: number;
   character: any;
+  isFinalDestination: boolean;
   onArrive: () => void;
 }) {
   const [progress, setProgress] = useState(0);
@@ -1692,11 +1985,11 @@ function TravelScreen({
         </div>
 
         {/* Continue Button */}
-        {progress >= 100 && (
-          <div className="absolute bottom-8 right-8 z-30">
-            <PrimaryButton onClick={onArrive} />
-          </div>
-        )}
+      {progress >= 100 && !isFinalDestination && (
+  <div className="absolute bottom-8 right-8 z-30">
+    <PrimaryButton onClick={onArrive} />
+  </div>
+)}
       </div>
     </section>
   );

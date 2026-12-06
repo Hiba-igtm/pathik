@@ -3,7 +3,7 @@ import iconicUttarapath from "@/assets/iconic-uttarapath.jpg";
 import iconicDakshinapath from "@/assets/iconic-dakshinapath.jpg";
 import iconicPubbantapath from "@/assets/iconic-pubbantapath.jpg";
 import iconicAparantapath from "@/assets/iconic-aparantapath.jpg";
-import sceneTaxila from "@/assets/scene-taxila.jpg";
+import sceneTaxila from "@/assets/scene-taxila.png";
 import sceneMathura from "@/assets/scene-mathura.jpg";
 import sceneKausambi from "@/assets/scene-kausambi.jpg";
 import scenePataliputra from "@/assets/scene-pataliputra.jpg";
@@ -34,6 +34,29 @@ import coppercoin from "@/assets/copper coin token.png"
 import kausambiAnswer1 from "@/assets/Two rivers meeting.png";
 import kausambiAnswer2 from "@/assets/a tall snow mountain.png";
 import kausambiAnswer3 from "@/assets/a golden desert.png";
+// Pataliputra videos
+import pataliputraChoiceVideo from "@/assets/ptl choice scrn.mp4";
+import pataliputraPalaceVideo from "@/assets/pch1 palace.mp4";
+import pataliputraGardensVideo from "@/assets/pch2 palace gardens.mp4";
+import pataliputraQuestionVideo from "@/assets/ptl question board.mp4";
+import pataliputraFarewellVideo from "@/assets/ptl farewell.mp4";
+import pataliputrawelcomeVideo from "@/assets/welcome pataliputra .mp4";
+import pataliputraHeritageVideo from "@/assets/PTL heritage moment.mp4";
+import pataliputraToken from "@/assets/lion heritage moment.png";
+// Pataliputra choice buttons
+import palaceBtn from "@/assets/the palace.png";
+import gardensBtn from "@/assets/royal gardens.png";
+
+// Pataliputra answers
+import pataliputraAnswer1 from "@/assets/messages of peace and Kindness.png";
+import pataliputraAnswer2 from "@/assets/maps of trade routes.png";
+import pataliputraAnswer3 from "@/assets/food and spices.png";
+
+// Pataliputra minister animations and token
+import pataliputraMinisterSpeak from "@/assets/minister talks.webm";
+import pataliputraMinisterHold from "@/assets/minister token raise.webm";
+import pataliputraMinisterDown from "@/assets/minister lowers hand.webm";
+
 
 //taxilaaudio
 //import taxiladialogue1 from "@/assets/audio/td1.mp3";
@@ -442,76 +465,79 @@ retention: { question: "Why was Kausambi an important city?", correctHint: "", o
 goodbye: "",
 
 diary: { ancientImage: undefined, modernImage: undefined, ancient: "Ancient Kausambi", modern: "Near Prayagraj, Uttar Pradesh", narration: "", }, },//     {
-//       id: "pataliputra",
-//       name: "Pataliputra",
-//       scene: scenePataliputra,
-//       elder: "Royal Mauryan Minister",
-//       elderEmoji: "🦁",
-//       introVoices: [
-//   // pataliputraDialogue1,
-//   // pataliputraDialogue2,
-// ],
+{
+  id: "pataliputra",
+  name: "",
+  scene: scenePataliputra,
+  video: pataliputrawelcomeVideo,
 
-// questionVoice:
-//   // pataliputraQuestion1
-//   undefined,
+  elder: "",
+  elderEmoji: "",
 
-// choiceVoices: [
-//   // pataliputraChoice1,
-//   // pataliputraChoice2,
-// ],
+  intro: ["", ""],
+  introVoices: [],
 
-// heritageVoice:
-//   // pataliputraHeritageVoice
-//   undefined,
-//       intro: [
-//         "Welcome to Pataliputra — capital of the great Mauryan empire! This is the most powerful city in all of India!",
-//         "Our emperor Ashoka has sent stone pillars to every corner of the land — each one carries a message of kindness and peace!",
-//       ],
-//       heritageObject: "Ashokan Pillar",
-//       heritageEmoji: "🦁",
-//       heritageLine:
-//         "This is Ashoka's pillar — see the four lions on top? This symbol now belongs to all of India — you will see it everywhere even today!",
-//       choices: [
-//         {
-//           label: "The great Ashokan pillar up close",
-//           reply: "Come close — see what the emperor has carved for all the people of India!",
-//           visual: "The pillar's carved letters glow softly. A dove and a lotus appear in stone.",
-//             // image: pataliputraPillarImg,
-//   // video: pataliputraPillarVideo,
-//         },
-//         {
-//           label: "The royal palace gardens",
-//           reply: "The palace gardens are the most beautiful in the whole land — come and see!",
-//           visual: "Green gardens with flowering trees open up. Peacocks walk in the background.",
-//            // image: pataliputraGardenImg,
-//   // video: pataliputraGardenVideo,
-//         },
-//       ],
-//       token: {
-//         name: "Lion Capital",
-//         image: "🦁",
-//         line: "This is the lion of Ashoka — symbol of strength and peace together. Guard it well little traveler!",
-//       },
-//       retention: {
-//         question: "What did Emperor Ashoka put on his stone pillars?",
-//         correctHint: "Ashoka wrote messages of kindness and peace on his pillars for all people to read!",
-//         options: [
-//           { label: "Messages of peace and kindness", correct: true },
-//           { label: "Maps of trade routes" },
-//           { label: "Pictures of food and spices" },
-//         ],
-//       },
-//       goodbye:
-//         "One last stop little traveler — Tamralipti awaits you at the edge of the sea! The great port where ships sail to distant lands!",
-//       diary: {
-//           // ancientImage: diaryPataliputraAncient,
-//   // modernImage: diaryPataliputraModern,
-//         ancient: "Ancient Pataliputra — Mauryan imperial capital",
-//         modern: "Patna, Bihar — capital of Bihar today",
-//         narration: "Pataliputra is now called Patna — it is still the capital city of Bihar today!",
-//       },
-//     },
+  heritageObject: "",
+  heritageEmoji: "",
+  heritageLine: "",
+  heritageVideo: pataliputraHeritageVideo,
+
+  questionVoice: undefined,
+  choiceVoices: [],
+
+  choices: [
+    {
+      label: "",
+      reply: "",
+      visual: "",
+      image: palaceBtn,
+      video: pataliputraPalaceVideo,
+    },
+    {
+      label: "",
+      reply: "",
+      visual: "",
+      image: gardensBtn,
+      video: pataliputraGardensVideo,
+    },
+  ],
+
+  token: {
+    name: "",
+    image: pataliputraToken,
+    line: "",
+  },
+
+  retention: {
+    question: "",
+    correctHint: "",
+    options: [
+      {
+        label: "",
+        image: pataliputraAnswer1,
+        correct: true,
+      },
+      {
+        label: "",
+        image: pataliputraAnswer2,
+      },
+      {
+        label: "",
+        image: pataliputraAnswer3,
+      },
+    ],
+  },
+
+  goodbye: "",
+
+  diary: {
+    ancientImage: undefined,
+    modernImage: undefined,
+    ancient: "",
+    modern: "",
+    narration: "",
+  },
+},
 //     {
 //       id: "tamralipti",
 //       name: "Tamralipti",
