@@ -688,11 +688,11 @@ className={
   loop
   muted
   playsInline
-  className="!h-[33.333dvh] !w-auto !max-w-none object-contain"
+  className="!h-[50.333dvh] !w-auto !max-w-none object-contain"
   style={{
-    height: "33.333dvh",
+    height: "50.333dvh",
     width: "auto",
-    maxHeight: "33.333dvh",
+    maxHeight: "50.333dvh",
     maxWidth: "none",
   }}
 />
@@ -717,11 +717,11 @@ className={
   loop
   muted
   playsInline
-  className="!h-[33.333dvh] !w-auto !max-w-none object-contain"
+  className="!h-[50.333dvh] !w-auto !max-w-none object-contain"
   style={{
-    height: "33.333dvh",
+    height: "50.333dvh",
     width: "auto",
-    maxHeight: "33.333dvh",
+    maxHeight: "50.333dvh",
     maxWidth: "none",
   }}
 />
@@ -802,7 +802,7 @@ function ScholarGoodbye({
             muted
             playsInline
             onEnded={() => setStage(1)}
-            className="h-[33.333dvh] w-auto max-w-none object-contain"
+            className="h-[50.333dvh] w-auto max-w-none object-contain"
           />
         </div>
       )}
@@ -816,7 +816,7 @@ function ScholarGoodbye({
             muted
             playsInline
             onEnded={() => setStage(2)}
-            className="h-[33.333dvh] w-auto max-w-none object-contain"
+            className="h-[50.333dvh] w-auto max-w-none object-contain"
           />
         </div>
       )}
@@ -857,7 +857,7 @@ function ScholarGoodbye({
               loop
               muted
               playsInline
-              className="h-[33.333dvh] w-auto max-w-none object-contain"
+              className="h-[50.333dvh] w-auto max-w-none object-contain"
             />
           </div>
 
@@ -868,7 +868,7 @@ function ScholarGoodbye({
               loop
               muted
               playsInline
-              className="h-[33.333dvh] w-auto max-w-none object-contain"
+              className="h-[50.333dvh] w-auto max-w-none object-contain"
             />
           </div>
 
@@ -1322,7 +1322,7 @@ const [farewellEnded, setFarewellEnded] = useState(false);
             muted
             playsInline
             onEnded={() => setShowToken(true)}
-className="h-[clamp(240px,55dvh,560px)] w-auto max-w-none object-contain"            
+ className="h-[50.333dvh] w-auto max-w-none object-contain"          
           />
         </div>
       )}
@@ -1337,7 +1337,7 @@ className="h-[clamp(240px,55dvh,560px)] w-auto max-w-none object-contain"
               autoPlay
               loop
               muted
-className="h-[clamp(240px,55dvh,560px)] w-auto max-w-none object-contain"
+ className="h-[50.333dvh] w-auto max-w-none object-contain"
             playsInline
               
             />
@@ -1396,16 +1396,16 @@ className="h-[clamp(240px,55dvh,560px)] w-auto max-w-none object-contain"
     />
 
     <div className="fixed right-0 bottom-0 z-[100001] pointer-events-none">
-      <video
-        key="pataliputra-minister-waving"
-        src={pataliputraWaves}
-        autoPlay
-        loop
-        muted
-        playsInline
-        className="h-[480px] w-auto object-contain"
-      />
-    </div>
+  <video
+    key="pataliputra-minister-waving"
+    src={pataliputraWaves}
+    autoPlay
+    loop
+    muted
+    playsInline
+ className="h-[50.333dvh] w-auto max-w-none object-contain"
+  />
+</div>
 
     {farewellEnded && (
       <div className="fixed bottom-8 right-8 z-[100002]">

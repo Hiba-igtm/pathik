@@ -942,7 +942,7 @@ body {
   display: block;
 
   width: auto !important;
-  height: clamp(140px, 33dvh, 380px) !important;
+  height: clamp(140px, 50dvh, 380px) !important;
 
   max-width: 42vw !important;
   max-height: 42dvh !important;
@@ -1722,4 +1722,96 @@ body {
     height: clamp(160px, 25dvh, 240px) !important;
     object-fit: contain !important;
   }
+}
+/* =========================================
+   PATHIK — ALL JOURNEY CHARACTERS
+   RESPONSIVE HALF-SCREEN SIZE
+========================================= */
+
+.journey-character,
+.journey-scholar {
+  position: fixed !important;
+  bottom: 0 !important;
+  z-index: 100100 !important;
+  pointer-events: none;
+  overflow: visible !important;
+}
+
+/* Main character — left */
+.journey-character {
+  left: 0 !important;
+}
+
+/* Scholar — right */
+.journey-scholar {
+  right: 0 !important;
+}
+
+/* Both animations */
+.journey-character video,
+.journey-scholar video {
+  display: block !important;
+
+  height: 50dvh !important;
+  width: auto !important;
+
+  max-height: 50dvh !important;
+  max-width: 45vw !important;
+
+  object-fit: contain !important;
+  object-position: bottom center;
+
+  transform: none !important;
+}
+
+/* Mobile */
+@media (max-width: 640px) {
+  .journey-character video,
+  .journey-scholar video {
+    height: 50dvh !important;
+    max-height: 50dvh !important;
+    max-width: 45vw !important;
+  }
+}
+
+/* Tablet */
+@media (min-width: 641px) and (max-width: 1024px) {
+  .journey-character video,
+  .journey-scholar video {
+    height: 50dvh !important;
+    max-height: 50dvh !important;
+    max-width: 45vw !important;
+  }
+}
+
+/* Desktop */
+@media (min-width: 1025px) {
+  .journey-character video,
+  .journey-scholar video {
+    height: 50dvh !important;
+    max-height: 50dvh !important;
+    max-width: 45vw !important;
+  }
+}
+/* Keep minister and scholar animations within half the screen */
+.journey-scholar video,
+.journey-character video,
+.minister-animation video,
+.minister-scholar video {
+  height: 50dvh !important;
+  max-height: 50dvh !important;
+  width: auto !important;
+  max-width: 45vw !important;
+  object-fit: contain !important;
+}
+.minister-animation {
+  max-height: 50dvh !important;
+  overflow: hidden;
+}
+
+.minister-animation video {
+  height: 50dvh !important;
+  width: auto !important;
+  max-width: 45vw !important;
+  object-fit: contain !important;
 }
