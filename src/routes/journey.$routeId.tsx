@@ -351,7 +351,7 @@ return (
         route={route}
         stopIndex={phase.stopIndex}
         step={phase.step}
-        character={character}
+       character={selectedCharacter}
         setStep={(step) =>
           setPhase({
             kind: "stop",
@@ -674,14 +674,8 @@ className={
     className="absolute inset-0 h-full w-full object-cover"
   />
 )}
-{step !== "video" && (
- <div
-  className="journey-character"
-  style={{
-    left: "0px",
-    bottom: "0px",
-  }}
->
+{step !== "video" && step !== "token" && (
+  <div className="journey-character">
     <video
   src={getCharacterVideo(character?.characterId)}
   autoPlay
@@ -755,7 +749,7 @@ className={
   route={route}
   stop={stop}
   step={step}
-  character={character}
+ character={character}
   setStep={setStep}
   onTokenCollected={onTokenCollected}
   onComplete={onComplete}
@@ -1198,7 +1192,7 @@ if (step === "heritage") {
       autoPlay
       muted
       playsInline
-      className="h-[420px]"
+      className="character-animation object-contain"
       onEnded={() => {
         setShowHandsDown(true);
         setShowTablet(true);
@@ -1212,7 +1206,7 @@ if (step === "heritage") {
       loop
       muted
       playsInline
-      className="h-[420px]"
+   className="character-animation object-contain"   
     />
   )}
 </div>
@@ -1259,6 +1253,7 @@ if (step === "token") {
   routeColor={route.hex}
   holdVideo={scholarAnimations[stop.id]?.hold ?? scholarHoldingTablet}
   downVideo={scholarAnimations[stop.id]?.down ?? scholarHandsdown}
+  characterId={character?.characterId}
   farewellVideo={
     stop.id === "pataliputra"
       ? pataliputraFarewellVideo
@@ -1286,6 +1281,7 @@ function TokenCollectionScreen({
   holdVideo,
   downVideo,
   farewellVideo,
+  characterId,
   onContinue,
 }: {
   backgroundImage: string;
@@ -1296,6 +1292,7 @@ function TokenCollectionScreen({
   holdVideo: string;
   downVideo: string;
   farewellVideo?: string;
+  characterId?: string;
   onContinue: () => void;
 }) {
   const [showToken, setShowToken] = useState(false);
@@ -1315,7 +1312,7 @@ const [farewellEnded, setFarewellEnded] = useState(false);
 
       {/* Scholar holds the token */}
       {!showToken && (
-        <div className="absolute right-8 bottom-0">
+        <div className="absolute right-[clamp(12px,3vw,30px)] bottom-0">
           <video
             src={holdVideo}
             autoPlay
@@ -1326,12 +1323,28 @@ const [farewellEnded, setFarewellEnded] = useState(false);
           />
         </div>
       )}
-
+{/* Selected character — fixed position */}
+<div className="journey-character pointer-events-none">
+  <video
+    src={getCharacterVideo(characterId)}
+    autoPlay
+    loop
+    muted
+    playsInline
+    className="!h-[50.333dvh] !w-auto !max-w-none object-contain object-bottom"
+    style={{
+      height: "50.333dvh",
+      width: "auto",
+      maxHeight: "50.333dvh",
+      maxWidth: "none",
+    }}
+  />
+</div>
       {/* Token popup + scholar hands-down animation together */}
       {showToken && (
         <>
           {/* Scholar hands down */}
-          <div className="absolute right-8 bottom-0">
+          <div className="absolute right-[clamp(12px,3vw,30px)] bottom-0">
             <video
               src={downVideo}
               autoPlay
@@ -1407,11 +1420,11 @@ const [farewellEnded, setFarewellEnded] = useState(false);
   />
 </div>
 
-    {farewellEnded && (
-      <div className="fixed bottom-8 right-8 z-[100002]">
-        <PrimaryButton onClick={onContinue} />
-      </div>
-    )}
+   {farewellEnded && (
+  <div className="fixed right-4 sm:right-8 bottom-4 sm:bottom-8 z-[100002] flex justify-end">
+    <PrimaryButton onClick={onContinue} />
+  </div>
+)}
   </>
 )}
         </>
@@ -2044,7 +2057,7 @@ useEffect(() => {
     <img
       src={scholarHoldingTablet}
       alt="Scholar"
-      className="h-[420px] w-auto"
+      className="character-animation object-contain"
     />
   ) : (
     <video
@@ -2053,7 +2066,7 @@ useEffect(() => {
       loop
       muted
       playsInline
-      className="h-[420px] w-auto"
+      className="character-animation object-contain"
     />
   )}
 </div>

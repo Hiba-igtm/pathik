@@ -1815,3 +1815,165 @@ body {
   max-width: 45vw !important;
   object-fit: contain !important;
 }
+/* =========================================
+   PATHIK — FINAL JOURNEY CHARACTER LAYOUT
+========================================= */
+
+/* Character wrappers */
+.journey-character,
+.journey-scholar {
+  position: fixed !important;
+  bottom: 0 !important;
+  width: auto !important;
+  z-index: 100 !important;
+  pointer-events: none !important;
+  overflow: visible !important;
+}
+
+/* Selected character — LEFT */
+.journey-character {
+  left: clamp(12px, 3vw, 48px) !important;
+  right: auto !important;
+}
+
+/* All speaking characters — RIGHT */
+.journey-scholar {
+  right: clamp(12px, 3vw, 48px) !important;
+  left: auto !important;
+}
+
+/* Character animation size */
+.journey-character video,
+.journey-scholar video {
+  display: block !important;
+  height: 50dvh !important;
+  max-height: 50dvh !important;
+  width: auto !important;
+  max-width: 45vw !important;
+  object-fit: contain !important;
+  object-position: bottom center !important;
+}
+
+/* CONTINUE BUTTON — BOTTOM RIGHT ABOVE ANIMATIONS */
+.journey-action {
+  position: fixed !important;
+  left: auto !important;
+  right: clamp(12px, 3vw, 40px) !important;
+  top: auto !important;
+  bottom: clamp(12px, 3vh, 32px) !important;
+  transform: none !important;
+  z-index: 999999 !important;
+  width: auto !important;
+  pointer-events: auto !important;
+}
+
+/* Button image */
+.journey-action img {
+  display: block;
+  max-width: min(180px, 35vw);
+  height: auto;
+  object-fit: contain;
+}
+
+/* Mobile */
+@media (max-width: 640px) {
+  .journey-character,
+  .journey-scholar {
+    bottom: 0 !important;
+  }
+
+  .journey-character {
+    left: 12px !important;
+  }
+
+  .journey-scholar {
+    right: 12px !important;
+  }
+
+  .journey-character video,
+  .journey-scholar video {
+    height: 50dvh !important;
+    max-height: 50dvh !important;
+    max-width: 44vw !important;
+  }
+
+  .journey-action {
+  right: 12px !important;
+  left: auto !important;
+  bottom: max(12px, env(safe-area-inset-bottom)) !important;
+  top: auto !important;
+  transform: none !important;
+}
+}
+
+/* Short landscape screens */
+@media (max-width: 900px) and (max-height: 500px) {
+  .journey-action {
+    position: fixed !important;
+    right: 12px !important;
+    left: auto !important;
+    bottom: max(12px, env(safe-area-inset-bottom)) !important;
+    top: auto !important;
+    transform: none !important;
+    z-index: 999999 !important;
+  }
+}
+/* All journey character animations: half the screen height */
+.character-animation {
+  height: 50dvh !important;
+  width: auto !important;
+  max-height: 50dvh !important;
+  max-width: 45vw !important;
+  object-fit: contain !important;
+}
+
+/* Keep characters anchored to the bottom */
+.journey-character,
+.journey-scholar {
+  position: fixed !important;
+  bottom: 0 !important;
+  z-index: 10;
+  pointer-events: none;
+}
+
+/* Mobile adjustment */
+@media (max-width: 768px) {
+  .character-animation {
+    height: 50dvh !important;
+    max-height: 50dvh !important;
+    max-width: 45vw !important;
+  }
+}
+/* Selected character — left corner */
+.journey-character {
+  position: fixed !important;
+  left: clamp(12px, 3vw, 30px) !important;
+  right: auto !important;
+  bottom: 0 !important;
+  transform: none !important;
+  z-index: 100 !important;
+  pointer-events: none;
+}
+
+/* Scholar / minister — matching right-side spacing */
+.journey-scholar {
+  position: fixed !important;
+  right: clamp(12px, 3vw, 30px) !important;
+  left: auto !important;
+  bottom: 0 !important;
+  transform: none !important;
+  z-index: 100 !important;
+  pointer-events: none;
+}
+/* FINAL FIX — SELECTED CHARACTER POSITION */
+/* CONSTANT POSITION FOR SELECTED CHARACTER */
+.journey-character {
+  position: fixed !important;
+  left: -50px !important;
+  right: auto !important;
+  bottom: 0 !important;
+  top: auto !important;
+  transform: none !important;
+  margin: 0 !important;
+  z-index: 100100 !important;
+}
