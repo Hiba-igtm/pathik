@@ -489,23 +489,22 @@ useEffect(() => {
 return (
   <section className="fixed inset-0 z-[99999] w-full h-[100dvh] overflow-hidden bg-black">
     {/* Full-screen intro video */}
-    <video
+   <video
   ref={videoRef}
   src={getRouteIntroVideo(route.id)}
   autoPlay
   playsInline
   preload="auto"
-  className="absolute inset-0 w-full h-full object-cover"
-  style={{
-    width: "100%",
-    height: "100%",
-    objectFit: "cover",
+className="absolute inset-0 w-full h-full object-cover"
+style={{
+  objectFit: "cover",
+  objectPosition: "center bottom",
+}}
+  onEnded={() => {
+    setVideoFinished(true);
+    setShowButton(true);
   }}
-      onEnded={() => {
-        setVideoFinished(true);
-        setShowButton(true);
-      }}
-    />
+/>
 
     {/* Begin Walking button */}
     {showButton && (
@@ -643,14 +642,18 @@ const [showVideoContinue, setShowVideoContinue] = useState(false);
       src={stop.video}
       autoPlay
       playsInline
-className={
+  className={
   stop.id === "taxila" ||
   stop.id === "mathura" ||
   stop.id === "kausambi" ||
   stop.id === "pataliputra"
     ? "fixed inset-0 w-screen h-screen object-cover"
     : "absolute inset-0 w-screen h-screen object-cover"
-}  
+}
+style={{
+  objectFit: "cover",
+  objectPosition: "center bottom",
+}}
       onEnded={() => {
         setShowVideoContinue(true);
       }}
@@ -1399,14 +1402,18 @@ const [farewellEnded, setFarewellEnded] = useState(false);
 {/* Pataliputra farewell video */}
 {showFarewell && (
   <>
-    <video
-      key="pataliputra-farewell"
-      src={farewellVideo}
-      autoPlay
-      playsInline
-      className="absolute inset-0 h-full w-full object-cover"
-      onEnded={() => setFarewellEnded(true)}
-    />
+  <video
+  key="pataliputra-farewell"
+  src={farewellVideo}
+  autoPlay
+  playsInline
+  className="absolute inset-0 h-full w-full object-cover"
+  style={{
+    objectFit: "cover",
+    objectPosition: "center bottom",
+  }}
+  onEnded={() => setFarewellEnded(true)}
+/>
 
     <div className="fixed right-0 bottom-0 z-[100001] pointer-events-none">
   <video
@@ -1490,7 +1497,11 @@ return (
       console.log("Choice video playback issue:", err);
     });
   }}
-  className="absolute inset-0 h-full w-full object-cover z-0 pointer-events-none"
+className="absolute inset-0 w-full h-full z-0 pointer-events-none"
+style={{
+  objectFit: "cover",
+  objectPosition: "center bottom",
+}}
  onEnded={() => {
   console.log("ENDED:", selectedVideo, "STOP:", stop.id);
 
